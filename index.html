@@ -1,2082 +1,2521 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Alignn Systems connects businesses with skilled technology professionals and delivers IT staffing, consulting, cloud, AI, and software development solutions.">
-
-<link rel="icon" type="image/jpeg" href="logo.jpeg">
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    color: #243449;
-}
-
-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 7%;
-    background: rgba(255, 255, 255, 0.97);
-    box-shadow: 0 4px 20px rgba(6, 43, 80, 0.10);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(12px);
-    transition: all 0.3s ease;
-}
-
-.logo img {
-    width: 135px;
-    height: 80px;
-    object-fit: contain;
-    transition: transform 0.3s ease;
-}
-
-.logo img:hover {
-    transform: scale(1.05);
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-nav a {
-    text-decoration: none;
-    color: #123b60;
-    font-size: 14px;
-    font-weight: 600;
-    position: relative;
-    padding: 10px 0;
-    white-space: nowrap;
-    transition: color 0.3s ease;
-}
-
-nav a::after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 2px;
-    left: 0;
-    bottom: 0;
-    background: #12aeb5;
-    transition: width 0.3s ease;
-}
-
-nav a:hover {
-    color: #12aeb5;
-}
-
-nav a:hover::after {
-    width: 100%;
-}
-
-
-.about-dropdown {
-    position: relative;
-}
-
-.about-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.dropdown-arrow {
-    font-size: 16px;
-    transition: transform 0.3s ease;
-}
-
-.about-dropdown:hover .dropdown-arrow {
-    transform: rotate(180deg);
-}
-
-
-
-.about-preview {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: -30px;
-    width: 300px;
-    background: #ffffff;
-    padding: 20px 24px;
-    border: 1px solid #e4edf3;
-    border-radius: 8px;
-    box-shadow: 0 15px 40px rgba(6, 43, 80, 0.18);
-    z-index: 200;
-}
-
-
-
-.about-dropdown:hover .about-preview,
-.about-dropdown:focus-within .about-preview {
-    display: block;
-}
-.about-preview {
-    animation: aboutFade 0.3s ease;
-}
-
-@keyframes aboutFade {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-
-.about-dropdown:hover .about-preview,
-.about-dropdown:focus-within .about-preview {
-    display: block;
-}
-
-.about-preview-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    transition: all 0.3s ease;
-}
-
-.about-preview-link h3 {
-    color: #103b60;
-    font-size: 21px;
-    margin-bottom: 12px;
-    transition: color 0.3s ease;
-}
-
-.about-preview-link p {
-    color: #62788b;
-    font-size: 14px;
-    line-height: 1.8;
-    margin: 0;
-}
-
-.about-preview-link:hover h3 {
-    color: #12aeb5;
-}
-
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 15% 85%, rgba(32, 196, 189, 0.16), transparent 30%),
-        radial-gradient(circle at 85% 20%, rgba(85, 230, 220, 0.20), transparent 32%),
-        linear-gradient(120deg, #041d38, #073e67 60%, #087d9c);
-    color: white;
-    padding: 90px 7%;
-    min-height: 570px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-}
-
-.hero-content {
-    width: 55%;
-    max-width: 680px;
-    position: relative;
-    z-index: 2;
-    animation: fadeInUp 1s ease;
-}
-
-
-.hero h1 {
-    font-size: 60px;
-    line-height: 1.2;
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    margin-bottom: 30px;
-}
-
-.hero h1 span {
-    color: #55e6dc;
-    display: inline-block;
-    text-shadow: 0 4px 18px rgba(85, 230, 220, 0.25);
-}
-
-.hero p {
-    font-size: 19px;
-    line-height: 1.9;
-    color: #dceaf5;
-    max-width: 620px;
-    margin-bottom: 35px;
-    letter-spacing: 0.3px;
-}
-
-.btn {
-    display: inline-block;
-    background: linear-gradient(135deg, #55e6dc, #20b9c4);
-    color: #062b50;
-    padding: 16px 34px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 16px;
-    box-shadow: 0 8px 22px rgba(32, 196, 189, 0.25);
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(32, 196, 189, 0.4);
-    transition: all 0.3s ease;
-}
-
-.btn-secondary {
-    background: transparent;
-    color: white;
-    border: 2px solid rgba(255, 255, 255, 0.7);
-    margin-left: 12px;
-    box-shadow: none;
-}
-
-.btn-secondary:hover {
-    background: white;
-    color: #062b50;
-    box-shadow: none;
-}
-
-section {
-    padding: 75px 7%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 42px;
-}
-
-
-.section-title h2 {
-    color: #103b60;
-    font-size: 36px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    margin-bottom: 14px;
-}
-
-.section-title p {
-    color: #62788b;
-    font-size: 17px;
-    line-height: 1.7;
-}
-
-
-
-.about {
-    max-width: 1000px;
-    margin: 25px auto;
-    text-align: center;
-    line-height: 2;
-    font-size: 17px;
-    color: #52677b;
-    letter-spacing: 0.2px;
-}
-
-.about .btn {
-    margin-top: 25px;
-}
-.about-section {
-    position: relative;
-    background: #ffffff;
-    padding: 90px 7%;
-}
-.about-glass-panel {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 50px 45px;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 20px;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
-}
-.about-section .section-title h2,
-.about-section .section-title p {
-    color: #ffffff;
-}
-
-
-.about-expertise {
-    background: #ffffff;
-    padding: 85px 7%;
-}
-
-.expertise-grid {
-    max-width: 1150px;
-    margin: 35px auto 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.expertise-card {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    border: 1px solid #e4edf3;
-    box-shadow: 0 5px 18px rgba(6, 43, 80, 0.05);
-    transition: all 0.3s ease;
-}
-
-.expertise-card:hover {
-    transform: translateY(-7px);
-    border-color: #20c4bd;
-    box-shadow: 0 14px 30px rgba(6, 43, 80, 0.10);
-}
-
-.expertise-card h3 {
-    color: #103b60;
-    font-size: 19px;
-    margin-bottom: 12px;
-}
-
-.expertise-card p {
-    color: #62788b;
-    font-size: 15px;
-    line-height: 1.8;
-}
-.about-values {
-    background: #ffffff;
-    padding: 85px 7%;
-}
-
-.values-grid {
-    max-width: 1150px;
-    margin: 35px auto 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.value-card {
-    background: #f5f9fc;
-    padding: 28px;
-    border-radius: 10px;
-    border-left: 4px solid #20c4bd;
-    transition: all 0.3s ease;
-}
-
-.value-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 28px rgba(6, 43, 80, 0.10);
-}
-
-.value-card h3 {
-    color: #103b60;
-    font-size: 19px;
-    margin-bottom: 10px;
-}
-
-.value-card p {
-    color: #62788b;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.about-people {
-    background: #ffffff;
-    padding: 85px 7%;
-}
-
-.people-grid {
-    max-width: 1150px;
-    margin: 35px auto 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.people-card {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    border: 1px solid #e4edf3;
-    box-shadow: 0 5px 18px rgba(6, 43, 80, 0.05);
-    transition: all 0.3s ease;
-}
-
-.people-card:hover {
-    transform: translateY(-7px);
-    border-color: #20c4bd;
-    box-shadow: 0 14px 30px rgba(6, 43, 80, 0.10);
-}
-
-.people-card h3 {
-    color: #103b60;
-    font-size: 19px;
-    margin-bottom: 12px;
-}
-
-.people-card p {
-    color: #62788b;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.about-partner {
-    background: #ffffff;
-    padding: 85px 7%;
-}
-
-.partner-content {
-    max-width: 950px;
-    margin: 30px auto 0;
-    text-align: center;
-}
-
-.partner-content p {
-    color: #52677b;
-    font-size: 17px;
-    line-height: 2;
-    margin-bottom: 20px;
-}
-
-
-.services {
-   background: #ffffff;
-}
-
-.service-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-}
-
-
-.service-card {
-    background: white;
-    padding: 32px 26px;
-    border-radius: 12px;
-    border: 1px solid #e4edf3;
-    box-shadow: 0 5px 18px rgba(6, 43, 80, 0.04);
-    transition: all 0.35s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.service-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(6, 43, 80, 0.12);
-    border-color: #20c4bd;
-}
-
-
-
-.service-card h3 {
-    color: #103b60;
-    font-size: 19px;
-    line-height: 1.4;
-    margin-bottom: 16px;
-    font-weight: 700;
-}
-
-
-.service-card p {
-    color: #68798a;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-
-
-/* INDUSTRIES SECTION */
-
-.industries {
-    background: #ffffff;
-    padding: 85px 7%;
-}
-
-.industry-layout {
-    max-width: 1150px;
-    margin: 40px auto 0;
-    display: grid;
-    grid-template-columns: 32% 68%;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 8px 30px rgba(6, 43, 80, 0.08);
-    overflow: hidden;
-    position: relative;
-    min-height: 430px;
-}
-
-.industry-menu {
-    position: static;
-    background: #f0f5f9;
-    padding: 25px 0;
-}
-
-.industry-option {
-    position: static;
-}
-
-.industry-option a {
-    display: block;
-    padding: 15px 25px;
-    color: #24445f;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    border-left: 4px solid transparent;
-    transition: all 0.25s ease;
-}
-
-.industry-option:hover > a,
-.industry-option:focus-within > a {
-    color: #087d9c;
-    background: white;
-    border-left-color: #20c4bd;
-}
-
-.industry-details {
-    display: none;
-    position: absolute;
-    top: 0;
-    left: 32%;
-    width: 68%;
-    height: 100%;
-    padding: 45px;
-    background: white;
-}
-@media (max-width: 700px) {
-    .industry-option:focus-within .industry-details {
-        display: block;
-    }
-}
-
-.industry-option:first-child .industry-details {
-    display: block;
-}
-
-.industry-option:hover .industry-details,
-.industry-option:focus-within .industry-details {
-    display: block;
-}
-@media (max-width: 700px) {
-    .industry-option:focus-within .industry-details {
-        display: block;
-    }
-}
-.industry-details h3 {
-    color: #103b60;
-    font-size: 27px;
-    margin-bottom: 25px;
-}
-
-.industry-services {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
-
-.industry-services span {
-    padding: 17px;
-    background: #f3f8fb;
-    border-radius: 7px;
-    color: #34536d;
-    font-size: 15px;
-    font-weight: 600;
-    border-left: 3px solid #20c4bd;
-    transition: all 0.25s ease;
-}
-
-.industry-services span:hover {
-    background: #e7f5f7;
-    transform: translateX(4px);
-}
-
-@media(max-width: 700px) {
-    .industry-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .industry-menu {
-        padding: 10px 0;
-    }
-
-    .industry-details {
-        position: relative;
-        left: auto;
-        width: 100%;
-        padding: 25px;
-    }
-
-    .industry-services {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-@media(max-width: 700px) {
-    .industry-row,
-    .industry-row.reverse {
-        flex-direction: column;
-        gap: 0;
-        margin-bottom: 30px;
-    }
-
-    .industry-image {
-        width: 100%;
-    }
-
-    .industry-image img {
-        height: 220px;
-    }
-
-    .industry-content,
-    .industry-row.reverse .industry-content {
-        padding: 25px;
-    }
-
-    .industry-content h3 {
-        font-size: 21px;
-    }
-}
-
-
-/* TECHNOLOGY PARTNERS */
-
-.clients {
-    background: white;
-    padding: 60px 0;
-    overflow: hidden;
-}
-
-.clients .section-title {
-    padding: 0 7%;
-    margin-bottom: 25px;
-}
-
-.logo-slider {
-    width: 100%;
-    overflow: hidden;
-    position: relative;
-}
-
-.logo-track {
-    display: flex;
-    align-items: center;
-    width: max-content;
-    animation: logo-scroll 35s linear infinite;
-}
-
-.logo-item {
-    width: 130px;
-    height: 80px;
-    margin: 0 15px;
-    padding: 10px;
-    flex-shrink: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #f7fafc;
-    border: 1px solid #e8eef3;
-    border-radius: 7px;
-    transition: transform 0.25s ease;
-    transform-origin: center center;
-}
-
-.logo-item img {
-    display: block;
-    width: 100px;
-    height: 55px;
-    max-width: 100%;
-    object-fit: contain;
-    transition: transform 0.25s ease;
-    transform-origin: center center;
-}
-
-@keyframes logo-scroll {
-    from {
-        transform: translateX(0);
-    }
-    to {
-        transform: translateX(-50%);
-    }
-}
-
-/* WHY CHOOSE US */
-
-.why-us {
-    background:
-        linear-gradient(rgba(3, 20, 38, 0.78), rgba(3, 20, 38, 0.78)),
-       url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=65");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    color: #ffffff;
-    text-align: center;
-    padding: 110px 10%;
-}
-
-.why-us h2 {
-    color: #ffffff;
-    font-size: 38px;
-    margin-bottom: 25px;
-}
-
-.why-us p {
-    color: #eaf2f8;
-    font-size: 18px;
-    line-height: 1.9;
-    max-width: 850px;
-    margin: 0 auto;
-}
-
-.why-us h2 {
-    font-size: 34px;
-    margin-bottom: 20px;
-}
-
-.why-us p {
-    max-width: 750px;
-    margin: auto;
-    line-height: 1.9;
-    color: #d6e5f0;
-}
-
-.contact {
-    background: #ffffff;
-    text-align: center;
-    padding: 90px 7%;
-}
-
-.contact p {
-    margin-bottom: 25px;
-    color: #68798a;
-}
-
-
-footer {
-    background: #ffffff;
-    color: #52677b;
-    text-align: center;
-    padding: 30px 20px;
-    font-size: 14px;
-    letter-spacing: 0.4px;
-    border-top: 1px solid #e4edf3;
-}
-/* MOBILE RESPONSIVE */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes floatCard {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-14px);
-    }
-}
-
-.hero-visual {
-    position: relative;
-    width: 45%;
-    max-width: 440px;
-    height: 380px;
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    isolation: isolate;
-}
-
-
-.hero-visual::before {
-    content: "";
-    position: absolute;
-    width: 280px;
-    height: 280px;
-    background: rgba(32, 196, 189, 0.22);
-    border-radius: 50%;
-    filter: blur(75px);
-    z-index: -1;
-}
-
-.visual-circle {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid rgba(85, 230, 220, 0.35);
-    box-shadow: 0 0 25px rgba(85, 230, 220, 0.08);
-}
-
-.circle-one {
-    width: 340px;
-    height: 340px;
-}
-
-.circle-two {
-    width: 250px;
-    height: 250px;
-}
-
-.visual-card {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    width: 270px;
-    padding: 18px;
-    background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.18),
-    rgba(255, 255, 255, 0.06)
-);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 12px;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-    animation: floatCard 4s ease-in-out infinite;
-}
-
-.visual-icon {
-    font-size: 32px;
-    color: #55e6dc;
-    text-shadow: 0 0 15px rgba(85, 230, 220, 0.7);
-    min-width: 35px;
-    text-align: center;
-}
-
-.visual-card h3 {
-    color: white;
-    font-size: 17px;
-    margin-bottom: 5px;
-}
-
-.visual-card p {
-    color: #dceaf5;
-    font-size: 12px;
-    margin: 0;
-}
-
-.card-top {
-    top: 25px;
-    right: 0;
-    animation-delay: 0s;
-}
-
-.card-middle {
-    top: 145px;
-    left: 0;
-    animation-delay: 1s;
-}
-
-.card-bottom {
-    bottom: 25px;
-    right: 0;
-    animation-delay: 2s;
-}
-.visual-card:hover {
-    background: rgba(85, 230, 220, 0.18);
-    border-color: #55e6dc;
-    box-shadow: 0 15px 40px rgba(32, 196, 189, 0.3);
-    transition: all 0.3s ease;
-}
-@media(max-width: 900px) {
-    .service-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    header {
-        flex-wrap: wrap;
-    }
-
-    nav {
-        margin-top: 12px;
-    }
-
-    
-.hero {
-    flex-direction: column;
-    align-items: center;
-    padding: 75px 7%;
-    gap: 25px;
-}
-
-.hero-content {
-    width: 100%;
-    max-width: 700px;
-}
-
-.hero-visual {
-    width: 100%;
-    max-width: 440px;
-    margin: 0 auto;
-}
-
-
-    .hero h1 {
-        font-size: 40px;
-    }
-
-    .hero-visual {
-        width: 100%;
-        max-width: 440px;
-        margin: 20px auto 0;
-    }
-        .expertise-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .values-grid {
-    grid-template-columns: repeat(2, 1fr);
-}
-.people-grid {
-    grid-template-columns: repeat(2, 1fr);
-}
-}
-
-@media(max-width: 550px) {
-    header {
-        flex-direction: column;
-        padding: 12px 4%;
-    }
-
-    nav {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 8px 14px;
-        margin-top: 10px;
-    }
-
-    nav a {
-        margin: 0;
-        font-size: 13px;
-    }
-
-    .service-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        padding: 75px 6%;
-        min-height: auto;
-    }
-
-    .hero h1 {
-        font-size: 33px;
-    }
-
-    .hero p {
-        font-size: 16px;
-    }
-
-.hero .btn {
-    display: block;
-    width: fit-content;
-    margin: 0 0 14px 0;
-}
-
-.hero .btn-secondary {
-    margin-left: 0;
-}
-
-
-    .hero-visual {
-        height: 300px;
-        width: 100%;
-        margin-top: 10px;
-    }
-
-    .circle-one {
-        width: 260px;
-        height: 260px;
-    }
-
-    .circle-two {
-        width: 190px;
-        height: 190px;
-    }
-
-    .visual-card {
-        width: 220px;
-        padding: 13px;
-    }
-
-    .card-top {
-        right: 0;
-        top: 10px;
-    }
-
-    .card-middle {
-        left: 0;
-        top: 110px;
-    }
-
-    .card-bottom {
-        right: 0;
-        bottom: 10px;
-    }
-
-    .logo-item {
-        width: 115px;
-        height: 80px;
-        margin: 0 11px;
-    }
-
-    .logo-item img {
-        width: 85px;
-        height: 45px;
-    }
-        .expertise-grid {
-        grid-template-columns: 1fr;
-    }
-    .values-grid {
-    grid-template-columns: 1fr;
-}
-.people-grid {
-    grid-template-columns: 1fr;
-}
-.partner-content p {
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.about-preview {
-    width: 290px;
-    max-width: calc(100vw - 30px);
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 22px;
-}
-
-.preview-heading h2 {
-    font-size: 23px;
-}
-
-}
-.about-right {
-    width: 100%;
-    max-width: 500px;
-    margin: auto;
-    overflow: hidden;
-}
-.about-right img {
-    width: 100%;
-    height: 370px;
-    object-fit: cover;
-    display: block;
-    border-radius: 15px;
-}
-.about-main {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 40px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.about-left {
-    text-align: left;
-}
-
-.about-right {
-    width: 100%;
-    max-width: 500px;
-    margin-left: auto;
-}
-
-.about-right img {
-    width: 100%;
-    height: 370px;
-    object-fit: cover;
-    display: block;
-    border-radius: 15px;
-}
-.about-left {
-    position: relative;
-    z-index: 2;
-    color: #ffffff;
-    text-align: left;
-    padding: 20px;
-}
-
-.about-left h2 {
-    color: #ffffff;
-    font-size: 42px;
-    margin: 15px 0;
-}
-
-.about-left h3 {
-    color: #55e6dc;
-    font-size: 21px;
-    margin-bottom: 20px;
-}
-
-.about-left p {
-    color: #ffffff;
-    font-size: 16px;
-    line-height: 1.8;
-    margin-bottom: 18px;
-}
-.about-highlights {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    max-width: 1200px;
-    margin: 35px auto 0;
-}
-
-.about-highlight {
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 15px;
-    padding: 28px 18px;
-    text-align: center;
-    min-height: 140px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.about-highlight h3 {
-    color: #55e6dc;
-    font-size: 17px;
-    margin-bottom: 12px;
-    line-height: 1.4;
-}
-
-.about-highlight p {
-    color: #ffffff;
-    font-size: 14px;
-    line-height: 1.6;
-}
-@media (max-width: 550px) {
-    .about-main {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .about-left {
-        text-align: center;
-        padding: 10px;
-    }
-
-    .about-left h2 {
-        font-size: 30px;
-    }
-
-    .about-left h3 {
-        font-size: 19px;
-    }
-
-    .about-right {
-        width: 100%;
-        max-width: 100%;
-        margin: auto;
-    }
-
-    .about-right img {
-        height: 280px;
-    }
-
-    .about-highlights {
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-    }
-
-    .about-highlight {
-        padding: 18px 12px;
-    }
-}
-
-@media (max-width: 900px) {
-    .about-highlights {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 550px) {
-    .about-highlights {
-        grid-template-columns: 1fr;
-    }
-}
-.about-left h2 {
-    font-size: 46px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 18px;
-    letter-spacing: -1px;
-}
-
-.about-left h3 {
-    font-size: 22px;
-    font-weight: 600;
-    color: #55e6dc;
-    line-height: 1.5;
-    margin-bottom: 24px;
-    max-width: 500px;
-}
-
-.about-left h2::after {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 4px;
-    background: #55e6dc;
-    margin-top: 15px;
-    border-radius: 5px;
-}
-.about-left p {
-    color: #e8f1f8;
-    font-size: 16px;
-    line-height: 1.9;
-    letter-spacing: 0.2px;
-    margin-bottom: 20px;
-    max-width: 540px;
-}
-.about-main {
-    padding: 55px;
-    gap: 55px;
-    align-items: center;
-}
-
-.about-left {
-    padding: 10px;
-}
-
-@media (max-width: 900px) {
-    .about-main {
-        grid-template-columns: 1fr;
-        padding: 30px;
-        gap: 30px;
-    }
-
-    .about-right {
-        max-width: 100%;
-        margin: 0 auto;
-    }
-}
-.about-right img {
-    height: 390px;
-    width: 100%;
-    object-fit: cover;
-    border-radius: 18px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.30);
-    transition: transform 0.4s ease;
-}
-
-.about-right img:hover {
-    transform: scale(1.02);
-}
-.about-highlight {
-    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-}
-
-.about-highlight:hover {
-    transform: translateY(-10px);
-    background: rgba(255, 255, 255, 0.24);
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
-}
-/* PREMIUM WHITE ABOUT SECTION */
-
-.about-left {
-    color: #26384a;
-}
-
-.about-left h2 {
-    color: #092d50;
-    font-size: 44px;
-    font-weight: 700;
-}
-
-.about-left h3 {
-    color: #087f95;
-    font-size: 21px;
-    font-weight: 600;
-}
-
-.about-left p {
-    color: #536477;
-    font-size: 16px;
-    line-height: 1.9;
-}
-
-.about-left h2::after {
-    background: #0796a5;
-}
-
-.about-main {
-    background: #ffffff;
-    border: 1px solid #e8eef3;
-    box-shadow: 0 12px 35px rgba(9, 45, 80, 0.08);
-    border-radius: 18px;
-}
-.about-highlight {
-    background: #ffffff;
-    border: 1px solid #e5edf3;
-    box-shadow: 0 5px 20px rgba(9, 45, 80, 0.06);
-    border-radius: 14px;
-}
-
-.about-highlight h3 {
-    color: #092d50;
-    font-size: 17px;
-}
-
-.about-highlight p {
-    color: #647487;
-    font-size: 14px;
-}
-
-.about-highlight:hover {
-    background: #f8fbfd;
-    transform: translateY(-7px);
-    box-shadow: 0 12px 25px rgba(9, 45, 80, 0.12);
-}
-
-/* FOOTER */
-
-.main-footer {
-    background: #ffffff;
-    color: #092d50;
-    padding: 55px 7% 20px;
-}
-
-.footer-container {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 0.7fr;
-    gap: 55px;
-    align-items: start;
-}
-
-.footer-brand h2 {
-    font-size: 25px;
-    margin-bottom: 15px;
-}
-
-.footer-brand img {
-    width: 220px;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    display: block;
-    margin: 0;
-}
-
-.footer-brand p {
-    color: #c5d5e3;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-.footer-column h3 {
-    font-size: 17px;
-    font-weight: 600;
-    margin: 0 0 22px 0;
-    padding: 0;
-    color: #092d50;
-    line-height: 1.4;
-}
-
-
-.footer-column a {
-    display: block;
-    width: fit-content;
-    color: #526477;
-    text-decoration: none;
-    font-size: 14px;
-    line-height: 2;
-    margin-bottom: 6px;
-    transition: color 0.3s ease;
-}
-
-.footer-column a::before {
-    content: "›";
-    margin-right: 10px;
-    color: #38bdf8;
-    font-size: 18px;
-}
-
-
-.footer-column a:hover {
-    color: #38bdf8;
-}
-
-
-.footer-bottom {
-    max-width: 1200px;
-    margin: 40px auto 0;
-    padding-top: 20px;
-    border-top: 1px solid #e5eaf0;
-    text-align: center;
-    color: #647487;
-    font-size: 13px;
-}
-
-
-@media (max-width: 768px) {
-    .footer-container {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px;
-    }
-}
-
-@media (max-width: 480px) {
-    .footer-container {
-        grid-template-columns: 1fr !important;
-    }
-}
-
-/* FOOTER ALIGNMENT FIX */
-
-.footer-container {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 0.7fr;
-    gap: 55px;
-    align-items: start;
-}
-
-.footer-column {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-}
-
-.footer-column h3 {
-    margin: 0 0 18px 0;
-    width: 100%;
-    text-align: left;
-}
-
-.footer-column a {
-    display: block;
-    width: 100%;
-    margin: 0 0 10px 0;
-    line-height: 1.6;
-    text-align: left;
-}
-.footer-column a {
-    display: block;
-    width: 100%;
-    margin: 0 0 10px 0;
-    line-height: 1.6;
-    text-align: left;
-}
-
-#contact-form {
-    background: #ffffff;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 8px 25px rgba(9, 45, 80, 0.08);
-}
-
-#contact-form input,
-#contact-form textarea {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 16px;
-    border: 1px solid #dce4ec;
-    border-radius: 6px;
-    font-size: 14px;
-    font-family: inherit;
-    box-sizing: border-box;
-}
-
-#contact-form textarea {
-    resize: vertical;
-}
-
-#contact-form input:focus,
-#contact-form textarea:focus {
-    outline: none;
-    border-color: #2584c7;
-}
-.contact-info {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 50px;
-    flex-wrap: wrap;
-    margin: 25px auto 35px;
-    color: #334155;
-    font-size: 15px;
-}
-
-.contact-info p {
-    margin: 0;
-}
-
-.contact-info strong {
-    color: #0b2c4d;
-}
-
-.contact-info a {
-    color: #0077b6;
-    text-decoration: none;
-    font-weight: 500;
-}
-
-.contact-info a:hover {
-    color: #0b2c4d;
-}
-@media (max-width: 550px) {
-    .contact-info {
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
-        font-size: 14px;
-        margin: 20px auto 25px;
-    }
-}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alignn Systems | IT Staffing, Consulting, Cloud &amp; AI Solutions</title>
+    <meta name="description" content="Alignn Systems connects businesses with skilled technology professionals and delivers IT staffing, consulting, cloud, AI, and software development solutions.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Alignn Systems | Connecting Talent. Delivering Technology.">
+    <meta property="og:description" content="IT staffing, consulting, cloud, AI, and software development solutions.">
+    <meta property="og:image" content="logo.jpeg">
+
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <style>
+             /* ==========================================================================
+        DESIGN TOKENS  (colours are exactly the ones from the original site)
+        ========================================================================== */
+             :root {
+                 --ink: #243449;
+                 --nav: #123b60;
+                 --heading: #103b60;
+                 --heading-deep: #092d50;
+                 --muted: #62788b;
+                 --muted-2: #52677b;
+                 --muted-3: #68798a;
+                 --muted-4: #647487;
+                 --line: #e4edf3;
+                 --line-2: #e8eef3;
+                 --accent: #20c4bd;
+                 --accent-2: #12aeb5;
+                 --mint: #55e6dc;
+                 --teal: #20b9c4;
+                 --teal-deep: #087d9c;
+                 --btn-text: #062b50;
+                 --soft: #f3f8fb;
+                 --soft-2: #f0f5f9;
+                 --soft-3: #e7f5f7;
+                 --hero-text: #dceaf5;
+                 --white: #ffffff;
+                 --radius: 12px;
+                 --ease: cubic-bezier(.2, .65, .3, 1);
+                 --header-h: 96px;
+                 --scroll-offset: 84px;
+                 --font: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+             }
+
+             /* ==========================================================================
+        BASE
+        ========================================================================== */
+             *, *::before, *::after {
+                 margin: 0;
+                 padding: 0;
+                 box-sizing: border-box;
+             }
+
+             html {
+                 scroll-padding-top: var(--scroll-offset);
+                 -webkit-text-size-adjust: 100%;
+             }
+
+             @media (prefers-reduced-motion: no-preference) {
+                 html {
+                     scroll-behavior: smooth;
+                 }
+             }
+
+             body {
+                 font-family: var(--font);
+                 color: var(--ink);
+                 background: var(--white);
+                 line-height: 1.6;
+                 -webkit-font-smoothing: antialiased;
+                 text-rendering: optimizeLegibility;
+             }
+
+             html.nav-open body {
+                 overflow: hidden;
+             }
+
+             img {
+                 max-width: 100%;
+             }
+
+             button, input, textarea {
+                 font-family: inherit;
+             }
+
+             a {
+                 color: inherit;
+             }
+
+             :focus-visible {
+                 outline: 3px solid var(--accent-2);
+                 outline-offset: 3px;
+                 border-radius: 4px;
+             }
+
+             .skip-link {
+                 position: absolute;
+                 left: 16px;
+                 top: -60px;
+                 z-index: 300;
+                 background: var(--mint);
+                 color: var(--btn-text);
+                 padding: 12px 20px;
+                 border-radius: 6px;
+                 font-weight: 700;
+                 text-decoration: none;
+                 transition: top .25s var(--ease);
+             }
+
+                 .skip-link:focus {
+                     top: 12px;
+                 }
+
+             .visually-hidden {
+                 position: absolute !important;
+                 width: 1px;
+                 height: 1px;
+                 overflow: hidden;
+                 clip: rect(0 0 0 0);
+                 white-space: nowrap;
+             }
+
+             /* ==========================================================================
+        BUTTONS
+        ========================================================================== */
+             .btn {
+                 display: inline-flex;
+                 align-items: center;
+                 justify-content: center;
+                 gap: 8px;
+                 background: linear-gradient(135deg, var(--mint), var(--teal));
+                 color: var(--btn-text);
+                 padding: 16px 34px;
+                 border: 0;
+                 border-radius: 8px;
+                 text-decoration: none;
+                 font-weight: 700;
+                 font-size: 16px;
+                 line-height: 1.2;
+                 box-shadow: 0 8px 22px rgba(32, 196, 189, .25);
+                 transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .3s ease, color .3s ease;
+                 cursor: pointer;
+                 position: relative;
+                 overflow: hidden;
+                 -webkit-tap-highlight-color: transparent;
+             }
+
+                 .btn::after { /* soft shine sweep on hover */
+                     content: "";
+                     position: absolute;
+                     inset: 0;
+                     background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+                     transform: translateX(-120%);
+                     transition: transform .7s var(--ease);
+                 }
+
+                 .btn:hover {
+                     transform: translateY(-4px);
+                     box-shadow: 0 14px 30px rgba(32, 196, 189, .4);
+                 }
+
+                     .btn:hover::after {
+                         transform: translateX(120%);
+                     }
+
+                 .btn:active {
+                     transform: translateY(-1px) scale(.98);
+                 }
+
+                 .btn[disabled] {
+                     opacity: .7;
+                     cursor: progress;
+                     transform: none;
+                 }
+
+             .btn-secondary {
+                 background: transparent;
+                 color: var(--white);
+                 border: 2px solid rgba(255, 255, 255, .7);
+                 box-shadow: none;
+             }
+
+                 .btn-secondary:hover {
+                     background: var(--white);
+                     color: var(--btn-text);
+                     box-shadow: none;
+                 }
+
+             .hero-actions {
+                 display: flex;
+                 flex-wrap: wrap;
+                 gap: 14px;
+             }
+
+             /* ==========================================================================
+        HEADER / NAVIGATION
+        ========================================================================== */
+             .site-header {
+                 position: sticky;
+                 top: 0;
+                 z-index: 100;
+                 display: flex;
+                 align-items: center;
+                 justify-content: space-between;
+                 padding: 14px 7%;
+                 background: rgba(255, 255, 255, .97);
+                 box-shadow: 0 4px 20px rgba(6, 43, 80, .10);
+                 -webkit-backdrop-filter: blur(12px);
+                 backdrop-filter: blur(12px);
+                 transition: padding .35s var(--ease), box-shadow .35s ease;
+             }
+
+                 .site-header.scrolled {
+                     padding-top: 8px;
+                     padding-bottom: 8px;
+                     box-shadow: 0 8px 30px rgba(6, 43, 80, .16);
+                 }
+
+             .logo {
+                 display: block;
+                 line-height: 0;
+             }
+
+                 .logo img {
+                     width: 135px;
+                     height: 80px;
+                     object-fit: contain;
+                     display: block;
+                     transition: width .35s var(--ease), height .35s var(--ease), transform .3s ease;
+                 }
+
+             .site-header.scrolled .logo img {
+                 width: 100px;
+                 height: 58px;
+             }
+
+             .logo:hover img {
+                 transform: scale(1.05);
+             }
+
+             .scroll-progress {
+                 position: absolute;
+                 left: 0;
+                 bottom: 0;
+                 height: 3px;
+                 width: 100%;
+                 background: linear-gradient(90deg, var(--mint), var(--teal));
+                 transform: scaleX(0);
+                 transform-origin: left;
+                 pointer-events: none;
+             }
+
+             .primary-nav {
+                 display: flex;
+                 align-items: center;
+                 gap: 28px;
+             }
+
+                 .primary-nav a,
+                 .about-trigger {
+                     position: relative;
+                     display: inline-flex;
+                     align-items: center;
+                     gap: 8px;
+                     padding: 10px 0;
+                     background: none;
+                     border: 0;
+                     cursor: pointer;
+                     color: var(--nav);
+                     font-size: 14px;
+                     font-weight: 600;
+                     text-decoration: none;
+                     white-space: nowrap;
+                     transition: color .3s ease;
+                 }
+
+                     .primary-nav a::after,
+                     .about-trigger::after {
+                         content: "";
+                         position: absolute;
+                         left: 0;
+                         bottom: 2px;
+                         width: 0;
+                         height: 2px;
+                         background: var(--accent-2);
+                         transition: width .3s var(--ease);
+                     }
+
+                     .primary-nav a:hover, .about-trigger:hover,
+                     .primary-nav a.active, .about-trigger.active {
+                         color: var(--accent-2);
+                     }
+
+                         .primary-nav a:hover::after, .about-trigger:hover::after,
+                         .primary-nav a.active::after, .about-trigger.active::after {
+                             width: 100%;
+                         }
+
+                     .primary-nav a.nav-cta {
+                         padding: 11px 22px;
+                         border-radius: 8px;
+                         font-size: 14px;
+                         color: var(--btn-text);
+                         background: linear-gradient(135deg, var(--mint), var(--teal));
+                         box-shadow: 0 6px 16px rgba(32, 196, 189, .25);
+                         transition: transform .3s var(--ease), box-shadow .3s ease;
+                     }
+
+                         .primary-nav a.nav-cta::after {
+                             display: none;
+                         }
+
+                         .primary-nav a.nav-cta:hover {
+                             color: var(--btn-text);
+                             transform: translateY(-2px);
+                             box-shadow: 0 10px 24px rgba(32, 196, 189, .38);
+                         }
+
+             /* About dropdown */
+             .about-dropdown {
+                 position: relative;
+             }
+
+             .dropdown-arrow {
+                 width: 7px;
+                 height: 7px;
+                 margin-top: -3px;
+                 border-right: 2px solid currentColor;
+                 border-bottom: 2px solid currentColor;
+                 transform: rotate(45deg);
+                 transition: transform .3s var(--ease);
+             }
+
+             .about-dropdown.open .dropdown-arrow {
+                 transform: rotate(225deg);
+                 margin-top: 3px;
+             }
+
+             .about-preview {
+                 position: absolute;
+                 top: calc(100% + 6px);
+                 left: -30px;
+                 width: 300px;
+                 background: var(--white);
+                 padding: 20px 24px;
+                 border: 1px solid var(--line);
+                 border-radius: 10px;
+                 box-shadow: 0 15px 40px rgba(6, 43, 80, .18);
+                 opacity: 0;
+                 visibility: hidden;
+                 transform: translateY(10px);
+                 transition: opacity .3s ease, transform .3s var(--ease), visibility 0s .3s;
+                 z-index: 200;
+             }
+
+             .about-dropdown.open .about-preview {
+                 opacity: 1;
+                 visibility: visible;
+                 transform: none;
+                 transition-delay: 0s;
+             }
+
+             .primary-nav a.about-preview-link {
+                 display: block;
+                 padding: 0;
+                 white-space: normal;
+             }
+
+                 .primary-nav a.about-preview-link::after {
+                     display: none;
+                 }
+
+             .about-preview-link h3 {
+                 color: var(--heading);
+                 font-size: 20px;
+                 margin-bottom: 8px;
+                 transition: color .3s ease;
+             }
+
+             .about-preview-link p {
+                 color: var(--muted);
+                 font-size: 14px;
+                 line-height: 1.7;
+                 font-weight: 400;
+             }
+
+             .about-preview-link:hover h3 {
+                 color: var(--accent-2);
+             }
+
+             /* Hamburger */
+             .nav-toggle {
+                 display: none;
+                 position: relative;
+                 width: 46px;
+                 height: 46px;
+                 flex-shrink: 0;
+                 background: transparent;
+                 border: 0;
+                 border-radius: 12px;
+                 cursor: pointer;
+                 -webkit-tap-highlight-color: transparent;
+                 transition: background .3s ease;
+             }
+
+                 .nav-toggle:hover {
+                     background: var(--soft);
+                 }
+
+                 .nav-toggle .bar {
+                     position: absolute;
+                     left: 12px;
+                     right: 12px;
+                     height: 2.5px;
+                     border-radius: 3px;
+                     background: var(--nav);
+                     transition: transform .4s var(--ease), top .4s var(--ease), opacity .25s ease, right .4s var(--ease), background .3s ease;
+                 }
+
+                     .nav-toggle .bar:nth-child(1) {
+                         top: 15px;
+                     }
+
+                     .nav-toggle .bar:nth-child(2) {
+                         top: 22px;
+                     }
+
+                     .nav-toggle .bar:nth-child(3) {
+                         top: 29px;
+                         right: 20px;
+                     }
+
+                 .nav-toggle:hover .bar {
+                     background: var(--accent-2);
+                 }
+
+                     .nav-toggle:hover .bar:nth-child(3) {
+                         right: 12px;
+                     }
+
+                 .nav-toggle[aria-expanded="true"] .bar {
+                     background: var(--accent-2);
+                 }
+
+                     .nav-toggle[aria-expanded="true"] .bar:nth-child(1) {
+                         top: 22px;
+                         transform: rotate(45deg);
+                     }
+
+                     .nav-toggle[aria-expanded="true"] .bar:nth-child(2) {
+                         opacity: 0;
+                         transform: scaleX(0);
+                     }
+
+                     .nav-toggle[aria-expanded="true"] .bar:nth-child(3) {
+                         top: 22px;
+                         right: 12px;
+                         transform: rotate(-45deg);
+                     }
+
+             .nav-backdrop {
+                 position: fixed;
+                 inset: 0;
+                 z-index: 90;
+                 background: rgba(3, 20, 38, .55);
+                 -webkit-backdrop-filter: blur(3px);
+                 backdrop-filter: blur(3px);
+                 opacity: 0;
+                 visibility: hidden;
+                 transition: opacity .35s ease, visibility 0s .35s;
+             }
+
+                 .nav-backdrop.show {
+                     opacity: 1;
+                     visibility: visible;
+                     transition-delay: 0s;
+                 }
+
+             /* ==========================================================================
+        HERO
+        ========================================================================== */
+             .hero {
+                 position: relative;
+                 overflow: hidden;
+                 background: radial-gradient(circle at 15% 85%, rgba(32, 196, 189, .16), transparent 30%), radial-gradient(circle at 85% 20%, rgba(85, 230, 220, .20), transparent 32%), linear-gradient(120deg, #041d38, #073e67 60%, #087d9c);
+                 color: var(--white);
+                 padding: 90px 7%;
+                 min-height: 570px;
+                 display: flex;
+                 align-items: center;
+                 justify-content: space-between;
+                 gap: 40px;
+             }
+
+             .hero-content {
+                 width: 55%;
+                 max-width: 680px;
+                 position: relative;
+                 z-index: 2;
+             }
+
+                 .hero-content > * {
+                     animation: fadeInUp .9s var(--ease) both;
+                 }
+
+                 .hero-content > :nth-child(2) {
+                     animation-delay: .12s;
+                 }
+
+                 .hero-content > :nth-child(3) {
+                     animation-delay: .24s;
+                 }
+
+             .hero h1 {
+                 font-size: clamp(2.2rem, 4.6vw, 3.75rem);
+                 line-height: 1.15;
+                 font-weight: 800;
+                 letter-spacing: -1.5px;
+                 margin-bottom: 28px;
+             }
+
+                 .hero h1 span {
+                     color: var(--mint);
+                     display: inline-block;
+                     text-shadow: 0 4px 18px rgba(85, 230, 220, .25);
+                 }
+
+             .hero p {
+                 font-size: clamp(1rem, 1.4vw, 1.2rem);
+                 line-height: 1.85;
+                 color: var(--hero-text);
+                 max-width: 620px;
+                 margin-bottom: 36px;
+             }
+
+             .hero-visual {
+                 position: relative;
+                 width: 45%;
+                 max-width: 440px;
+                 height: 380px;
+                 margin-left: auto;
+                 display: flex;
+                 align-items: center;
+                 justify-content: center;
+                 flex-shrink: 0;
+                 isolation: isolate;
+             }
+
+                 .hero-visual::before {
+                     content: "";
+                     position: absolute;
+                     width: 280px;
+                     height: 280px;
+                     background: rgba(32, 196, 189, .22);
+                     border-radius: 50%;
+                     filter: blur(75px);
+                     z-index: -1;
+                 }
+
+             .visual-circle {
+                 position: absolute;
+                 border-radius: 50%;
+                 border: 1px solid rgba(85, 230, 220, .35);
+                 box-shadow: 0 0 25px rgba(85, 230, 220, .08);
+                 transition: transform .6s var(--ease);
+             }
+
+             .circle-one {
+                 width: 340px;
+                 height: 340px;
+                 transform: translate(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 14px));
+             }
+
+             .circle-two {
+                 width: 250px;
+                 height: 250px;
+                 transform: translate(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -10px));
+             }
+
+             .visual-card {
+                 position: absolute;
+                 display: flex;
+                 align-items: center;
+                 gap: 15px;
+                 width: 270px;
+                 padding: 18px;
+                 background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+                 border: 1px solid rgba(255, 255, 255, .35);
+                 border-radius: var(--radius);
+                 -webkit-backdrop-filter: blur(12px);
+                 backdrop-filter: blur(12px);
+                 box-shadow: 0 12px 30px rgba(0, 0, 0, .15);
+                 animation: floatCard 4s ease-in-out infinite;
+                 translate: calc(var(--mx, 0) * -12px) calc(var(--my, 0) * -12px);
+                 transition: translate .6s var(--ease), background .3s ease, border-color .3s ease, box-shadow .3s ease;
+             }
+
+                 .visual-card:hover {
+                     background: rgba(85, 230, 220, .18);
+                     border-color: var(--mint);
+                     box-shadow: 0 15px 40px rgba(32, 196, 189, .3);
+                 }
+
+             .visual-icon {
+                 font-size: 32px;
+                 color: var(--mint);
+                 text-shadow: 0 0 15px rgba(85, 230, 220, .7);
+                 min-width: 35px;
+                 text-align: center;
+             }
+
+             .visual-card h3 {
+                 color: var(--white);
+                 font-size: 17px;
+                 margin-bottom: 4px;
+             }
+
+             .visual-card p {
+                 color: var(--hero-text);
+                 font-size: 12px;
+                 margin: 0;
+                 line-height: 1.4;
+             }
+
+             .card-top {
+                 top: 25px;
+                 right: 0;
+             }
+
+             .card-middle {
+                 top: 145px;
+                 left: 0;
+                 animation-delay: 1s;
+             }
+
+             .card-bottom {
+                 bottom: 25px;
+                 right: 0;
+                 animation-delay: 2s;
+             }
+
+             /* ==========================================================================
+        SECTIONS (shared)
+        ========================================================================== */
+             section {
+                 padding: 85px 7%;
+             }
+
+             .section-title {
+                 text-align: center;
+                 margin-bottom: 44px;
+             }
+
+                 .section-title h2 {
+                     color: var(--heading);
+                     font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+                     font-weight: 700;
+                     letter-spacing: -.5px;
+                     line-height: 1.25;
+                     margin-bottom: 14px;
+                 }
+
+                     .section-title h2::after {
+                         content: "";
+                         display: block;
+                         width: 56px;
+                         height: 4px;
+                         margin: 16px auto 0;
+                         background: var(--accent);
+                         border-radius: 4px;
+                     }
+
+                 .section-title p {
+                     color: var(--muted);
+                     font-size: 17px;
+                     line-height: 1.7;
+                 }
+
+             .grid {
+                 max-width: 1150px;
+                 margin: 0 auto;
+                 display: grid;
+                 gap: 24px;
+             }
+
+             .grid-3 {
+                 grid-template-columns: repeat(3, 1fr);
+             }
+
+             .grid-4 {
+                 grid-template-columns: repeat(4, 1fr);
+                 gap: 22px;
+             }
+
+             /* Cards with cursor spotlight */
+             .card {
+                 position: relative;
+                 overflow: hidden;
+                 background: var(--white);
+                 padding: 30px;
+                 border-radius: var(--radius);
+                 border: 1px solid var(--line);
+                 box-shadow: 0 5px 18px rgba(6, 43, 80, .05);
+                 transition: transform .35s var(--ease), box-shadow .35s ease, border-color .35s ease;
+             }
+
+                 .card::before, .about-highlight::before {
+                     content: "";
+                     position: absolute;
+                     inset: 0;
+                     pointer-events: none;
+                     opacity: 0;
+                     background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgba(32, 196, 189, .10), transparent 45%);
+                     transition: opacity .3s ease;
+                 }
+
+                 .card:hover::before, .about-highlight:hover::before {
+                     opacity: 1;
+                 }
+
+                 .card:hover {
+                     transform: translateY(-8px);
+                     border-color: var(--accent);
+                     box-shadow: 0 15px 35px rgba(6, 43, 80, .12);
+                 }
+
+                 .card h3 {
+                     color: var(--heading);
+                     font-size: 19px;
+                     line-height: 1.4;
+                     margin-bottom: 12px;
+                     font-weight: 700;
+                 }
+
+                 .card p {
+                     color: var(--muted);
+                     font-size: 15px;
+                     line-height: 1.75;
+                 }
+
+             .services .card {
+                 padding: 32px 26px;
+             }
+
+                 .services .card h3 {
+                     margin-bottom: 14px;
+                 }
+
+                 .services .card p {
+                     color: var(--muted-3);
+                     font-size: 14px;
+                     line-height: 1.7;
+                 }
+
+             /* ==========================================================================
+        ABOUT
+        ========================================================================== */
+             .about-section {
+                 padding: 90px 7%;
+             }
+
+             .about-main {
+                 max-width: 1200px;
+                 margin: 0 auto;
+                 padding: 55px;
+                 gap: 55px;
+                 display: grid;
+                 grid-template-columns: 1fr 1fr;
+                 align-items: center;
+                 background: var(--white);
+                 border: 1px solid var(--line-2);
+                 box-shadow: 0 12px 35px rgba(9, 45, 80, .08);
+                 border-radius: 18px;
+             }
+
+             .about-left {
+                 padding: 10px;
+             }
+
+                 .about-left h2 {
+                     color: var(--heading-deep);
+                     font-size: clamp(2rem, 3.6vw, 2.75rem);
+                     font-weight: 700;
+                     letter-spacing: -1px;
+                     line-height: 1.15;
+                     margin-bottom: 18px;
+                 }
+
+                     .about-left h2::after {
+                         content: "";
+                         display: block;
+                         width: 65px;
+                         height: 4px;
+                         margin-top: 15px;
+                         background: #0796a5;
+                         border-radius: 5px;
+                     }
+
+                 .about-left h3 {
+                     color: #087f95;
+                     font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+                     font-weight: 600;
+                     line-height: 1.5;
+                     margin-bottom: 22px;
+                     max-width: 500px;
+                 }
+
+                 .about-left p {
+                     color: #536477;
+                     font-size: 16px;
+                     line-height: 1.9;
+                     margin-bottom: 20px;
+                     max-width: 540px;
+                 }
+
+             .about-right {
+                 width: 100%;
+                 max-width: 500px;
+                 margin-left: auto;
+                 overflow: hidden;
+                 border-radius: 18px;
+             }
+
+                 .about-right img {
+                     display: block;
+                     width: 100%;
+                     height: 390px;
+                     object-fit: cover;
+                     border-radius: 18px;
+                     box-shadow: 0 18px 40px rgba(0, 0, 0, .30);
+                     transition: transform .6s var(--ease);
+                 }
+
+                 .about-right:hover img {
+                     transform: scale(1.04);
+                 }
+
+             .about-highlights {
+                 max-width: 1200px;
+                 margin: 35px auto 0;
+                 display: grid;
+                 grid-template-columns: repeat(4, 1fr);
+                 gap: 20px;
+             }
+
+             .about-highlight {
+                 position: relative;
+                 overflow: hidden;
+                 min-height: 140px;
+                 padding: 28px 18px;
+                 text-align: center;
+                 display: flex;
+                 flex-direction: column;
+                 justify-content: center;
+                 background: var(--white);
+                 border: 1px solid #e5edf3;
+                 border-radius: 14px;
+                 box-shadow: 0 5px 20px rgba(9, 45, 80, .06);
+                 transition: transform .35s var(--ease), box-shadow .35s ease, background .3s ease;
+             }
+
+                 .about-highlight:hover {
+                     transform: translateY(-8px);
+                     background: #f8fbfd;
+                     box-shadow: 0 12px 25px rgba(9, 45, 80, .12);
+                 }
+
+                 .about-highlight h3 {
+                     color: var(--heading-deep);
+                     font-size: 17px;
+                     margin-bottom: 10px;
+                     line-height: 1.4;
+                 }
+
+                 .about-highlight p {
+                     color: var(--muted-4);
+                     font-size: 14px;
+                     line-height: 1.6;
+                 }
+
+             .partner-content {
+                 max-width: 950px;
+                 margin: 0 auto;
+                 text-align: center;
+             }
+
+                 .partner-content p {
+                     color: var(--muted-2);
+                     font-size: 17px;
+                     line-height: 2;
+                     margin-bottom: 20px;
+                 }
+
+             /* ==========================================================================
+        INDUSTRIES (tabs)
+        ========================================================================== */
+             .industry-layout {
+                 max-width: 1150px;
+                 margin: 0 auto;
+                 min-height: 430px;
+                 display: grid;
+                 grid-template-columns: 32% 68%;
+                 background: var(--white);
+                 border-radius: var(--radius);
+                 box-shadow: 0 8px 30px rgba(6, 43, 80, .08);
+                 overflow: hidden;
+             }
+
+             .industry-menu {
+                 background: var(--soft-2);
+                 padding: 25px 0;
+                 display: flex;
+                 flex-direction: column;
+             }
+
+             .industry-tab {
+                 display: block;
+                 width: 100%;
+                 text-align: left;
+                 cursor: pointer;
+                 padding: 15px 25px;
+                 background: transparent;
+                 border: 0;
+                 border-left: 4px solid transparent;
+                 color: #24445f;
+                 font-size: 15px;
+                 font-weight: 600;
+                 transition: background .25s ease, color .25s ease, border-color .25s ease, padding-left .3s var(--ease);
+             }
+
+                 .industry-tab:hover, .industry-tab[aria-selected="true"] {
+                     color: var(--teal-deep);
+                     background: var(--white);
+                     border-left-color: var(--accent);
+                 }
+
+                 .industry-tab[aria-selected="true"] {
+                     padding-left: 32px;
+                 }
+
+             .industry-panels {
+                 position: relative;
+                 padding: 45px;
+             }
+
+             .industry-panel[hidden] {
+                 display: none;
+             }
+
+             .industry-panel {
+                 animation: panelIn .45s var(--ease);
+             }
+
+                 .industry-panel h3 {
+                     color: var(--heading);
+                     font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+                     margin-bottom: 25px;
+                 }
+
+             .industry-services {
+                 display: grid;
+                 grid-template-columns: repeat(2, 1fr);
+                 gap: 18px;
+             }
+
+                 .industry-services span {
+                     padding: 17px;
+                     background: var(--soft);
+                     border-radius: 7px;
+                     border-left: 3px solid var(--accent);
+                     color: #34536d;
+                     font-size: 15px;
+                     font-weight: 600;
+                     animation: fadeInUp .5s var(--ease) both;
+                     animation-delay: calc(var(--n, 0) * 55ms);
+                     transition: background .25s ease, transform .25s ease;
+                 }
+
+                     .industry-services span:hover {
+                         background: var(--soft-3);
+                         transform: translateX(4px);
+                     }
+
+             .logo-text {
+                 font-size: 22px;
+                 font-weight: 800;
+                 letter-spacing: -.5px;
+                 color: var(--heading-deep);
+                 line-height: 1;
+                 white-space: nowrap;
+             }
+
+             .footer-brand .logo-text {
+                 font-size: 26px;
+                 display: block;
+             }
+
+             .about-right.img-missing {
+                 min-height: 390px;
+                 background: linear-gradient(120deg, #041d38, #073e67 60%, #087d9c);
+             }
+
+                 .about-right.img-missing img {
+                     display: none;
+                 }
+
+             /* ==========================================================================
+        WHY US
+        ========================================================================== */
+             .why-us {
+                 background-color: #041d38;
+                 position: relative;
+                 overflow: hidden;
+                 isolation: isolate;
+                 color: var(--white);
+                 text-align: center;
+                 padding: 110px 10%;
+             }
+
+                 .why-us::before {
+                     content: "";
+                     position: absolute;
+                     inset: -70px 0;
+                     z-index: -1;
+                     background: linear-gradient(rgba(3, 20, 38, .78), rgba(3, 20, 38, .78)), url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=65");
+                     background-size: cover;
+                     background-position: center;
+                     transform: translate3d(0, var(--py, 0px), 0);
+                     will-change: transform;
+                 }
+
+                 .why-us h2 {
+                     color: var(--white);
+                     font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+                     line-height: 1.25;
+                     margin-bottom: 22px;
+                 }
+
+                 .why-us p {
+                     color: #d6e5f0;
+                     font-size: 18px;
+                     line-height: 1.9;
+                     max-width: 750px;
+                     margin: 0 auto;
+                 }
+
+             /* ==========================================================================
+        CONTACT
+        ========================================================================== */
+             .contact {
+                 text-align: center;
+                 padding: 90px 7%;
+             }
+
+             .contact-info {
+                 display: flex;
+                 justify-content: center;
+                 align-items: center;
+                 flex-wrap: wrap;
+                 gap: 14px 50px;
+                 margin: 0 auto 34px;
+                 color: #334155;
+                 font-size: 15px;
+             }
+
+                 .contact-info strong {
+                     color: #0b2c4d;
+                 }
+
+                 .contact-info a {
+                     color: #0077b6;
+                     font-weight: 500;
+                     text-decoration: none;
+                     transition: color .3s ease;
+                 }
+
+                     .contact-info a:hover {
+                         color: #0b2c4d;
+                         text-decoration: underline;
+                     }
+
+             .form-collapse {
+                 display: grid;
+                 grid-template-rows: 0fr;
+                 margin-top: 0;
+                 transition: grid-template-rows .55s var(--ease), margin-top .55s var(--ease);
+             }
+
+                 .form-collapse.open {
+                     grid-template-rows: 1fr;
+                     margin-top: 30px;
+                 }
+
+             .form-inner {
+                 min-height: 0;
+                 overflow: hidden;
+                 visibility: hidden;
+                 transition: visibility 0s .55s;
+             }
+
+             .form-collapse.open .form-inner {
+                 visibility: visible;
+                 transition-delay: 0s;
+             }
+
+             html:not(.js) .form-collapse {
+                 grid-template-rows: 1fr;
+                 margin-top: 30px;
+             }
+
+             html:not(.js) .form-inner {
+                 visibility: visible;
+             }
+
+             html:not(.js) #form-toggle {
+                 display: none;
+             }
+
+             #contact-form {
+                 max-width: 600px;
+                 margin: 6px auto;
+                 padding: 32px;
+                 text-align: left;
+                 background: var(--white);
+                 border-radius: var(--radius);
+                 box-shadow: 0 8px 25px rgba(9, 45, 80, .08);
+                 border: 1px solid var(--line);
+             }
+
+             .field {
+                 margin-bottom: 18px;
+                 position: relative;
+             }
+
+                 .field label {
+                     display: block;
+                     margin-bottom: 6px;
+                     color: var(--heading);
+                     font-size: 13px;
+                     font-weight: 600;
+                 }
+
+                 .field input, .field textarea {
+                     width: 100%;
+                     padding: 14px;
+                     font-size: 15px;
+                     color: var(--ink);
+                     border: 1px solid #dce4ec;
+                     border-radius: 8px;
+                     background: var(--white);
+                     transition: border-color .25s ease, box-shadow .25s ease;
+                 }
+
+                 .field textarea {
+                     resize: vertical;
+                     min-height: 130px;
+                 }
+
+                     .field input:focus, .field textarea:focus {
+                         outline: none;
+                         border-color: #2584c7;
+                         box-shadow: 0 0 0 4px rgba(37, 132, 199, .12);
+                     }
+
+                 .field.invalid input, .field.invalid textarea {
+                     border-color: #c0392b;
+                 }
+
+                     .field.invalid input:focus, .field.invalid textarea:focus {
+                         box-shadow: 0 0 0 4px rgba(192, 57, 43, .12);
+                     }
+
+             .field-error {
+                 display: block;
+                 min-height: 0;
+                 margin-top: 5px;
+                 color: #c0392b;
+                 font-size: 12.5px;
+                 font-weight: 500;
+             }
+
+             .field-hint {
+                 position: absolute;
+                 right: 2px;
+                 bottom: -20px;
+                 font-size: 12px;
+                 color: var(--muted-4);
+             }
+
+             .hp {
+                 position: absolute;
+                 left: -9999px;
+                 width: 1px;
+                 height: 1px;
+                 overflow: hidden;
+             }
+
+             .form-status {
+                 margin-bottom: 16px;
+                 padding: 12px 14px;
+                 border-radius: 8px;
+                 font-size: 14px;
+                 display: none;
+             }
+
+                 .form-status.show {
+                     display: block;
+                     animation: fadeInUp .4s var(--ease);
+                 }
+
+                 .form-status.ok {
+                     background: var(--soft-3);
+                     color: var(--heading);
+                     border-left: 4px solid var(--accent);
+                 }
+
+                 .form-status.err {
+                     background: #fdecea;
+                     color: #8e2a1f;
+                     border-left: 4px solid #c0392b;
+                 }
+
+                 .form-status a {
+                     color: inherit;
+                     font-weight: 700;
+                 }
+
+             .btn .spinner {
+                 display: none;
+                 width: 16px;
+                 height: 16px;
+                 border-radius: 50%;
+                 border: 2.5px solid rgba(6, 43, 80, .3);
+                 border-top-color: var(--btn-text);
+                 animation: spin .7s linear infinite;
+             }
+
+             .btn.loading .spinner {
+                 display: inline-block;
+             }
+
+             /* ==========================================================================
+        FOOTER
+        ========================================================================== */
+             .main-footer {
+                 background: var(--white);
+                 color: var(--heading-deep);
+                 padding: 60px 7% 22px;
+                 border-top: 1px solid var(--line);
+             }
+
+             .footer-container {
+                 max-width: 1200px;
+                 margin: 0 auto;
+                 display: flex;
+                 align-items: center;
+                 justify-content: space-between;
+                 gap: 30px;
+                 flex-wrap: wrap;
+             }
+
+             .footer-brand img {
+                 width: 220px;
+                 max-width: 100%;
+                 height: auto;
+                 display: block;
+             }
+
+             .footer-brand p {
+                 color: var(--muted-4);
+                 font-size: 14px;
+                 line-height: 1.7;
+                 margin-top: 14px;
+                 max-width: 290px;
+             }
+
+             .footer-social {
+                 color: #526477;
+                 text-decoration: none;
+                 font-size: 14px;
+                 font-weight: 600;
+                 padding: 10px 18px;
+                 border: 1px solid var(--line);
+                 border-radius: 8px;
+                 transition: color .3s ease, border-color .3s ease, transform .3s var(--ease);
+             }
+
+                 .footer-social:hover {
+                     color: #38bdf8;
+                     border-color: #38bdf8;
+                     transform: translateY(-2px);
+                 }
+
+             .footer-bottom {
+                 max-width: 1200px;
+                 margin: 40px auto 0;
+                 padding-top: 20px;
+                 border-top: 1px solid #e5eaf0;
+                 text-align: center;
+                 color: var(--muted-4);
+                 font-size: 13px;
+             }
+
+             /* ==========================================================================
+        FLOATING UI
+        ========================================================================== */
+             .back-to-top {
+                 position: fixed;
+                 right: 22px;
+                 bottom: 22px;
+                 z-index: 80;
+                 width: 48px;
+                 height: 48px;
+                 border: 0;
+                 border-radius: 50%;
+                 cursor: pointer;
+                 background: linear-gradient(135deg, var(--mint), var(--teal));
+                 color: var(--btn-text);
+                 box-shadow: 0 10px 24px rgba(32, 196, 189, .38);
+                 display: grid;
+                 place-items: center;
+                 opacity: 0;
+                 visibility: hidden;
+                 transform: translateY(16px);
+                 transition: opacity .3s ease, transform .3s var(--ease), visibility 0s .3s, box-shadow .3s ease;
+             }
+
+                 .back-to-top.show {
+                     opacity: 1;
+                     visibility: visible;
+                     transform: none;
+                     transition-delay: 0s;
+                 }
+
+                 .back-to-top:hover {
+                     transform: translateY(-4px);
+                     box-shadow: 0 14px 30px rgba(32, 196, 189, .5);
+                 }
+
+                 .back-to-top svg {
+                     width: 20px;
+                     height: 20px;
+                 }
+
+             .toast {
+                 position: fixed;
+                 left: 50%;
+                 bottom: 28px;
+                 z-index: 300;
+                 max-width: calc(100vw - 32px);
+                 padding: 14px 22px;
+                 border-radius: 10px;
+                 background: var(--btn-text);
+                 color: var(--white);
+                 font-size: 14px;
+                 font-weight: 600;
+                 border-left: 4px solid var(--mint);
+                 box-shadow: 0 14px 40px rgba(3, 20, 38, .35);
+                 opacity: 0;
+                 visibility: hidden;
+                 transform: translate(-50%, 20px);
+                 transition: opacity .35s ease, transform .35s var(--ease), visibility 0s .35s;
+             }
+
+                 .toast.show {
+                     opacity: 1;
+                     visibility: visible;
+                     transform: translate(-50%, 0);
+                     transition-delay: 0s;
+                 }
+
+             /* ==========================================================================
+        SCROLL REVEAL (added by JS, so content stays visible without JS)
+        ========================================================================== */
+             .js .reveal {
+                 opacity: 0;
+                 transform: translateY(30px);
+                 transition: opacity .7s ease, transform .8s var(--ease);
+                 transition-delay: calc(var(--i, 0) * 90ms);
+             }
+
+                 .js .reveal.in {
+                     opacity: 1;
+                     transform: none;
+                 }
+
+             /* ==========================================================================
+        KEYFRAMES
+        ========================================================================== */
+             @keyframes fadeInUp {
+                 from {
+                     opacity: 0;
+                     transform: translateY(25px);
+                 }
+
+                 to {
+                     opacity: 1;
+                     transform: translateY(0);
+                 }
+             }
+
+             @keyframes floatCard {
+                 0%, 100% {
+                     transform: translateY(0);
+                 }
+
+                 50% {
+                     transform: translateY(-14px);
+                 }
+             }
+
+             @keyframes panelIn {
+                 from {
+                     opacity: 0;
+                     transform: translateX(16px);
+                 }
+
+                 to {
+                     opacity: 1;
+                     transform: none;
+                 }
+             }
+
+             @keyframes navItemIn {
+                 from {
+                     opacity: 0;
+                     transform: translateY(-8px);
+                 }
+
+                 to {
+                     opacity: 1;
+                     transform: none;
+                 }
+             }
+
+             @keyframes spin {
+                 to {
+                     transform: rotate(360deg);
+                 }
+             }
+
+             /* ==========================================================================
+        RESPONSIVE
+        ========================================================================== */
+             @media (max-width: 1050px) {
+                 .primary-nav {
+                     gap: 20px;
+                 }
+             }
+
+             @media (max-width: 900px) {
+                 :root {
+                     --scroll-offset: 76px;
+                 }
+
+                 .nav-toggle {
+                     display: block;
+                 }
+
+                 .site-header {
+                     padding: 10px 5%;
+                 }
+
+                 .logo img {
+                     width: 110px;
+                     height: 62px;
+                 }
+
+                 .site-header.scrolled .logo img {
+                     width: 96px;
+                     height: 54px;
+                 }
+
+                 .primary-nav {
+                     position: absolute;
+                     top: 100%;
+                     left: 0;
+                     right: 0;
+                     flex-direction: column;
+                     align-items: stretch;
+                     gap: 0;
+                     padding: 8px 5% 26px;
+                     max-height: calc(100vh - var(--header-h));
+                     max-height: calc(100dvh - var(--header-h));
+                     overflow-y: auto;
+                     overscroll-behavior: contain;
+                     background: rgba(255, 255, 255, .99);
+                     border-top: 1px solid var(--line);
+                     box-shadow: 0 24px 40px rgba(6, 43, 80, .18);
+                     opacity: 0;
+                     visibility: hidden;
+                     transform: translateY(-14px);
+                     transition: opacity .3s ease, transform .4s var(--ease), visibility 0s .4s;
+                 }
+
+                     .primary-nav.open {
+                         opacity: 1;
+                         visibility: visible;
+                         transform: none;
+                         transition-delay: 0s;
+                     }
+
+                         .primary-nav.open > * {
+                             animation: navItemIn .45s var(--ease) both;
+                             animation-delay: calc(var(--i, 0) * 55ms + 80ms);
+                         }
+
+                     .primary-nav a, .about-trigger {
+                         width: 100%;
+                         justify-content: space-between;
+                         padding: 17px 4px;
+                         font-size: 16px;
+                         border-bottom: 1px solid var(--line);
+                     }
+
+                         .primary-nav a::after, .about-trigger::after {
+                             display: none;
+                         }
+
+                         .primary-nav a.nav-cta {
+                             justify-content: center;
+                             margin-top: 18px;
+                             padding: 15px;
+                             border-bottom: 0;
+                         }
+
+                 .about-dropdown {
+                     width: 100%;
+                 }
+
+                 .about-preview {
+                     position: static;
+                     width: 100%;
+                     padding: 0 0 0 14px;
+                     border: 0;
+                     border-radius: 0;
+                     box-shadow: none;
+                     opacity: 1;
+                     visibility: visible;
+                     transform: none;
+                     background: transparent;
+                     max-height: 0;
+                     overflow: hidden;
+                     transition: max-height .4s var(--ease);
+                 }
+
+                 .about-dropdown.open .about-preview {
+                     max-height: 170px;
+                 }
+
+                 .primary-nav a.about-preview-link {
+                     padding: 14px 4px;
+                     border-bottom: 1px solid var(--line);
+                 }
+
+                 .hero {
+                     flex-direction: column;
+                     padding: 75px 7%;
+                     gap: 25px;
+                 }
+
+                 .hero-content {
+                     width: 100%;
+                     max-width: 700px;
+                 }
+
+                 .hero-visual {
+                     width: 100%;
+                     max-width: 440px;
+                     margin: 20px auto 0;
+                 }
+
+                 .grid-3 {
+                     grid-template-columns: repeat(2, 1fr);
+                 }
+
+                 .grid-4 {
+                     grid-template-columns: repeat(2, 1fr);
+                 }
+
+                 .about-main {
+                     grid-template-columns: 1fr;
+                     padding: 30px;
+                     gap: 30px;
+                 }
+
+                 .about-right {
+                     max-width: 100%;
+                     margin: 0 auto;
+                 }
+
+                 .about-highlights {
+                     grid-template-columns: repeat(2, 1fr);
+                 }
+             }
+
+             @media (max-width: 700px) {
+                 section {
+                     padding: 65px 6%;
+                 }
+
+                 .industry-layout {
+                     grid-template-columns: 1fr;
+                     min-height: 0;
+                 }
+
+                 .industry-menu {
+                     flex-direction: row;
+                     overflow-x: auto;
+                     padding: 8px 8px 0;
+                     gap: 4px;
+                     scroll-snap-type: x proximity;
+                     scrollbar-width: none;
+                     border-bottom: 1px solid var(--line);
+                 }
+
+                     .industry-menu::-webkit-scrollbar {
+                         display: none;
+                     }
+
+                 .industry-tab {
+                     width: auto;
+                     flex-shrink: 0;
+                     white-space: nowrap;
+                     scroll-snap-align: center;
+                     padding: 13px 16px;
+                     border-left: 0;
+                     border-bottom: 3px solid transparent;
+                     border-radius: 8px 8px 0 0;
+                 }
+
+                     .industry-tab:hover, .industry-tab[aria-selected="true"] {
+                         border-left-color: transparent;
+                         border-bottom-color: var(--accent);
+                         padding-left: 16px;
+                     }
+
+                 .industry-panels {
+                     padding: 26px 22px;
+                 }
+
+                 .industry-services {
+                     grid-template-columns: 1fr;
+                 }
+             }
+
+             @media (max-width: 550px) {
+                 .hero {
+                     padding: 65px 6%;
+                     min-height: auto;
+                 }
+
+                     .hero h1 {
+                         letter-spacing: -1px;
+                     }
+
+                 .hero-actions .btn {
+                     width: 100%;
+                 }
+
+                 .hero-visual {
+                     height: 300px;
+                     margin-top: 10px;
+                 }
+
+                 .circle-one {
+                     width: 260px;
+                     height: 260px;
+                 }
+
+                 .circle-two {
+                     width: 190px;
+                     height: 190px;
+                 }
+
+                 .visual-card {
+                     width: 220px;
+                     padding: 13px;
+                 }
+
+                 .card-top {
+                     top: 10px;
+                 }
+
+                 .card-middle {
+                     top: 110px;
+                 }
+
+                 .card-bottom {
+                     bottom: 10px;
+                 }
+
+                 .grid-3, .grid-4 {
+                     grid-template-columns: 1fr;
+                 }
+
+                 .about-main {
+                     padding: 22px;
+                 }
+
+                 .about-left {
+                     text-align: center;
+                     padding: 6px;
+                 }
+
+                     .about-left h2::after {
+                         margin-left: auto;
+                         margin-right: auto;
+                     }
+
+                     .about-left h3, .about-left p {
+                         margin-left: auto;
+                         margin-right: auto;
+                     }
+
+                 .about-right img {
+                     height: 270px;
+                 }
+
+                 .about-highlights {
+                     grid-template-columns: 1fr;
+                 }
+
+                 .partner-content p {
+                     font-size: 15px;
+                     line-height: 1.8;
+                 }
+
+
+                 .contact {
+                     padding: 70px 6%;
+                 }
+
+                 .contact-info {
+                     flex-direction: column;
+                     gap: 12px;
+                     font-size: 14px;
+                 }
+
+                 #contact-form {
+                     padding: 22px 18px;
+                 }
+
+                 .why-us {
+                     padding: 80px 7%;
+                 }
+
+                     .why-us p {
+                         font-size: 16px;
+                     }
+
+                 .footer-container {
+                     flex-direction: column;
+                     text-align: center;
+                 }
+
+                 .footer-brand p {
+                     margin-left: auto;
+                     margin-right: auto;
+                 }
+
+                 .footer-brand img {
+                     margin: 0 auto;
+                 }
+
+                 .back-to-top {
+                     right: 14px;
+                     bottom: 14px;
+                 }
+             }
+
+             /* Respect users who prefer reduced motion */
+             @media (prefers-reduced-motion: reduce) {
+                 *, *::before, *::after {
+                     animation-duration: .001ms !important;
+                     animation-iteration-count: 1 !important;
+                     transition-duration: .001ms !important;
+                 }
+             }
+    </style>
 </head>
 
 <body id="top">
 
-<header>
-    <div class="logo">
-    <a href="#top">
-        <img src="logo.jpeg" alt="Alignn Systems Logo">
-    </a>
-</div>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    
-<nav>
-    <a href="#top">Home</a>
+    <header class="site-header" id="site-header">
+        <a class="logo" href="#home" aria-label="Alignn Systems, back to top">
+            <img src="logo.jpeg" alt="Alignn Systems Logo" width="135" height="80">
+        </a>
 
-    <div class="about-dropdown" id="about-menu">
-        <a href="#" onclick="return false;">About Us</a>
+        <button class="nav-toggle" id="nav-toggle" type="button"
+                aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
 
-        <div class="about-preview">
-            <a href="#about" class="about-preview-link">
-                <h3>Who We Are</h3>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+            <a href="#home" data-spy="home">Home</a>
+
+            <div class="about-dropdown">
+                <button class="about-trigger" type="button" data-spy="about"
+                        aria-expanded="false" aria-controls="about-preview">
+                    About Us <span class="dropdown-arrow" aria-hidden="true"></span>
+                </button>
+                <div class="about-preview" id="about-preview">
+                    <a href="#about" class="about-preview-link">
+                        <h3>Who We Are</h3>
+                        <p>Get to know more about Alignn Systems.</p>
+                    </a>
+                </div>
+            </div>
+
+            <a href="#services" data-spy="services">Services</a>
+            <a href="#industries" data-spy="industries">Industries</a>
+            <a href="#contact" class="nav-cta" data-spy="contact">Contact Us</a>
+        </nav>
+
+        <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+    <main id="main">
+
+        <!-- HOME -->
+        <div class="hero" id="home">
+            <div class="hero-content">
+                <h1>
+                    Connecting Talent.<br>
+                    <span>Delivering Technology.</span>
+                </h1>
+
                 <p>
-                    Get to know more about Alignn Systems.
+                    Bringing skilled professionals and innovative
+                    technology solutions together to help businesses
+                    grow, transform and succeed.
                 </p>
-            </a>
-        </div>
-    </div>
 
-    <a href="#services">Services</a>
-    <a href="#industries">Industries</a>
-    <a href="#contact">Contact Us</a>
-</nav>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn">Let's Connect</a>
+                    <a href="#services" class="btn btn-secondary">Explore Services</a>
+                </div>
+            </div>
 
-</header>
+            <div class="hero-visual" id="hero-visual" aria-hidden="true">
+                <div class="visual-circle circle-one"></div>
+                <div class="visual-circle circle-two"></div>
 
-<!-- HOME -->
-
-<div class="hero" id="home">
-    <div class="hero-content">
-        <h1>
-            Connecting Talent.<br>
-            <span>Delivering Technology.</span>
-        </h1>
-
-        <p>
-            Bringing skilled professionals and innovative
-            technology solutions together to help businesses
-            grow, transform and succeed.
-        </p>
-
-        <a href="#contact" class="btn">Let's Connect</a>
-        <a href="#services" class="btn btn-secondary">Explore Services</a>
-    </div>
-
-    <div class="hero-visual">
-        <div class="visual-circle circle-one"></div>
-        <div class="visual-circle circle-two"></div>
-
-        <div class="visual-card card-top">
-            <span class="visual-icon">✦</span>
-            <div>
-                <h3>Technology</h3>
-                <p>Building What's Next</p>
+                <div class="visual-card card-top">
+                    <span class="visual-icon">✦</span>
+                    <div><h3>Technology</h3><p>Building What's Next</p></div>
+                </div>
+                <div class="visual-card card-middle">
+                    <span class="visual-icon">◎</span>
+                    <div><h3>Talent</h3><p>Connecting Expertise</p></div>
+                </div>
+                <div class="visual-card card-bottom">
+                    <span class="visual-icon">↗</span>
+                    <div><h3>Innovation</h3><p>Driving Business Forward</p></div>
+                </div>
             </div>
         </div>
 
-        <div class="visual-card card-middle">
-            <span class="visual-icon">◎</span>
-            <div>
-                <h3>Talent</h3>
-                <p>Connecting Expertise</p>
+        <!-- ABOUT US -->
+        <section id="about" class="about-section">
+            <div class="about-main">
+                <div class="about-left">
+                    <h2>Who We Are</h2>
+                    <h3>Aligning Talent, Technology and Business Goals.</h3>
+                    <p>
+                        Alignn Systems brings businesses, specialized talent and
+                        technology expertise together to support their evolving needs.
+                        We believe the right alignment of people, technology and
+                        business goals creates opportunities for meaningful growth.
+                    </p>
+                    <p>
+                        Our capabilities span technology staffing, consulting,
+                        software engineering, cloud solutions, data engineering
+                        and artificial intelligence. Through professional
+                        collaboration, flexible solutions and a commitment to
+                        quality, we help businesses build capabilities for the future.
+                    </p>
+                    <a href="#services" class="btn">Explore Our Capabilities</a>
+                </div>
+
+                <div class="about-right">
+                    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=65"
+                         alt="Team meeting at a table" width="700" height="390" loading="lazy" decoding="async">
+                </div>
             </div>
-        </div>
 
-        <div class="visual-card card-bottom">
-            <span class="visual-icon">↗</span>
-            <div>
-                <h3>Innovation</h3>
-                <p>Driving Business Forward</p>
+            <div class="about-highlights">
+                <div class="about-highlight"><h3>Skilled Professionals</h3><p>Specialized technology talent</p></div>
+                <div class="about-highlight"><h3>Innovative Solutions</h3><p>Technology that moves business forward</p></div>
+                <div class="about-highlight"><h3>Long-Term Partnerships</h3><p>Relationships built on trust</p></div>
+                <div class="about-highlight"><h3>Business Growth Focus</h3><p>Capabilities that support growth</p></div>
             </div>
-        </div>
-    </div>
-</div>
+        </section>
 
-<!-- ABOUT US -->
-
-
-
-<section id="about" class="about-section">
-
-    <div class="about-main">
-
-        <div class="about-left">
-            
-            
-<h2>Who We Are</h2>
-
-<h3>Aligning Talent, Technology and Business Goals.</h3>
-
-<p>
-    Alignn Systems brings businesses, specialized talent and
-    technology expertise together to support their evolving needs.
-    We believe the right alignment of people, technology and
-    business goals creates opportunities for meaningful growth.
-</p>
-
-<p>
-    Our capabilities span technology staffing, consulting,
-    software engineering, cloud solutions, data engineering
-    and artificial intelligence. Through professional
-    collaboration, flexible solutions and a commitment to
-    quality, we help businesses build capabilities for the future.
-</p>
-
-
-            <a href="#services" class="btn">Explore Our Capabilities</a>
-        </div>
-
-        <div class="about-right">
-    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=65"
-         alt="Team meeting at a table"
-         loading="lazy"
-         decoding="async">
-</div>
-    </div>
-
-    <div class="about-highlights">
-
-        <div class="about-highlight">
-            <h3>Skilled Professionals</h3>
-            <p>Specialized technology talent</p>
-        </div>
-
-        <div class="about-highlight">
-            <h3>Innovative Solutions</h3>
-            <p>Technology that moves business forward</p>
-        </div>
-
-        <div class="about-highlight">
-            <h3>Long-Term Partnerships</h3>
-            <p>Relationships built on trust</p>
-        </div>
-
-        <div class="about-highlight">
-            <h3>Business Growth Focus</h3>
-            <p>Capabilities that support growth</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<section class="about-expertise">
-    <div class="section-title">
-        <h2>Technology Expertise</h2>
-        <p>Specialized expertise and technology capabilities for evolving business needs.</p>
-    </div>
-
-    <div class="expertise-grid">
-
-        <div class="expertise-card">
-            <h3>Technology Consulting</h3>
-            <p>Technology guidance and expertise to help businesses address challenges and achieve their objectives.</p>
-        </div>
-
-        <div class="expertise-card">
-            <h3>Software Engineering</h3>
-            <p>Application development, modernization and engineering solutions built around business requirements.</p>
-        </div>
-
-        <div class="expertise-card">
-            <h3>Cloud & Infrastructure</h3>
-            <p>Cloud adoption, infrastructure modernization and DevOps capabilities.</p>
-        </div>
-
-        <div class="expertise-card">
-            <h3>Data & Artificial Intelligence</h3>
-            <p>Data engineering, advanced analytics and AI-driven capabilities.</p>
-        </div>
-
-        <div class="expertise-card">
-            <h3>Technology Staffing</h3>
-            <p>Connecting businesses with skilled professionals and specialized technology talent.</p>
-        </div>
-
-        <div class="expertise-card">
-            <h3>Digital Transformation</h3>
-            <p>Modern technology approaches that help businesses evolve, innovate and grow.</p>
-        </div>
-
-    </div>
-</section>
-
-<section class="about-people">
-    <div class="section-title">
-        <h2>People First</h2>
-        <p>The right people make technology work.</p>
-    </div>
-
-    <div class="people-grid">
-
-        <div class="people-card">
-            <h3>Specialized Expertise</h3>
-            <p>Connecting businesses with professionals who understand their technology requirements and business goals.</p>
-        </div>
-
-        <div class="people-card">
-            <h3>Long-Term Relationships</h3>
-            <p>Building meaningful partnerships with clients, consultants and technology professionals.</p>
-        </div>
-
-        <div class="people-card">
-            <h3>Continuous Development</h3>
-            <p>Encouraging learning, innovation and skills development aligned with evolving technologies.</p>
-        </div>
-
-    </div>
-</section>
-<section class="about-partner">
-    <div class="section-title">
-        <h2>One Partner. Multiple Technology Capabilities.</h2>
-        <p>Bringing people, expertise and technology together to support enterprise needs.</p>
-    </div>
-
-    <div class="partner-content">
-        <p>
-            Alignn Systems brings together specialized technology talent,
-            consulting expertise and engineering capabilities to support
-            initiatives across the enterprise technology landscape.
-        </p>
-
-        <p>
-            From application development and cloud transformation to
-            data engineering, artificial intelligence and enterprise
-            platforms, we help businesses access the capabilities they
-            need at every stage of their technology journey.
-        </p>
-    </div>
-</section>
-
-
-
-
-<!-- SERVICES -->
-
-<section class="services" id="services">
-    <div class="section-title">
-        <h2>Our Services</h2>
-        <p>Connecting business needs with the right solutions</p>
-    </div>
-
-    <div class="service-grid">
-
-        <div class="service-card">
-    <h3>Technology Services</h3>
-    <p>Delivering technology solutions that support business operations, innovation and growth.</p>
-</div>
-
-        <div class="service-card">
-    <h3>Digital Transformation</h3>
-    <p>Helping businesses modernize processes, adopt emerging technologies and evolve their digital capabilities.</p>
-</div>
-
-        <div class="service-card">
-            <h3>Software Development</h3>
-            <p>Developing software solutions aligned with business needs.</p>
-        </div>
-
-        <div class="service-card">
-            <h3>Cloud & AI Solutions</h3>
-            <p>Supporting cloud transformation and AI-driven innovation.</p>
-        </div>
-
-    </div>
-</section>
-
-<!-- TECHNOLOGY PARTNERS -->
-
-
-<section class="industries" id="industries">
-
-    <div class="section-title">
-    <h2>Industries</h2>
-    <p>Technology Where It Matters.</p>
-</div>
-
-    <div class="industry-layout">
-
-       
-<div class="industry-menu">
-
-    <!-- FINANCIAL SERVICES -->
-    <div class="industry-option">
-        <a href="#industries">Financial Services</a>
-        <div class="industry-details">
-            <h3>Financial Services</h3>
-            <div class="industry-services">
-                <span>Cloud Modernization</span>
-                <span>Data Engineering</span>
-                <span>Cybersecurity</span>
-                <span>Risk Technology</span>
-                <span>Enterprise Applications</span>
+        <section class="about-expertise">
+            <div class="section-title">
+                <h2>Technology Expertise</h2>
+                <p>Specialized expertise and technology capabilities for evolving business needs.</p>
             </div>
-        </div>
-    </div>
-
-    <!-- HEALTHCARE -->
-    <div class="industry-option">
-        <a href="#industries">Healthcare</a>
-        <div class="industry-details">
-            <h3>Healthcare</h3>
-            <div class="industry-services">
-                <span>Epic</span>
-                <span>Data & Analytics</span>
-                <span>Cloud</span>
-                <span>Cybersecurity</span>
-                <span>Interoperability</span>
-                <span>Oracle Health / Cerner</span>
+            <div class="grid grid-3">
+                <div class="card"><h3>Technology Consulting</h3><p>Technology guidance and expertise to help businesses address challenges and achieve their objectives.</p></div>
+                <div class="card"><h3>Software Engineering</h3><p>Application development, modernization and engineering solutions built around business requirements.</p></div>
+                <div class="card"><h3>Cloud &amp; Infrastructure</h3><p>Cloud adoption, infrastructure modernization and DevOps capabilities.</p></div>
+                <div class="card"><h3>Data &amp; Artificial Intelligence</h3><p>Data engineering, advanced analytics and AI-driven capabilities.</p></div>
+                <div class="card"><h3>Technology Staffing</h3><p>Connecting businesses with skilled professionals and specialized technology talent.</p></div>
+                <div class="card"><h3>Digital Transformation</h3><p>Modern technology approaches that help businesses evolve, innovate and grow.</p></div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- TECHNOLOGY & SAAS -->
-    <div class="industry-option">
-        <a href="#industries">Technology & SaaS</a>
-        <div class="industry-details">
-            <h3>Technology & SaaS</h3>
-            <div class="industry-services">
-                <span>Software Engineering</span>
-                <span>Cloud</span>
-                <span>Data & AI</span>
-                <span>DevOps</span>
-                <span>Product Development</span>
+        <section class="about-people">
+            <div class="section-title">
+                <h2>People First</h2>
+                <p>The right people make technology work.</p>
             </div>
-        </div>
-    </div>
-
-    <!-- TELECOM -->
-    <div class="industry-option">
-        <a href="#industries">Telecom</a>
-        <div class="industry-details">
-            <h3>Telecom</h3>
-            <div class="industry-services">
-                <span>Cloud Infrastructure</span>
-                <span>Software Development</span>
-                <span>Network Engineering</span>
-                <span>Data Platforms</span>
+            <div class="grid grid-3">
+                <div class="card"><h3>Specialized Expertise</h3><p>Connecting businesses with professionals who understand their technology requirements and business goals.</p></div>
+                <div class="card"><h3>Long-Term Relationships</h3><p>Building meaningful partnerships with clients, consultants and technology professionals.</p></div>
+                <div class="card"><h3>Continuous Development</h3><p>Encouraging learning, innovation and skills development aligned with evolving technologies.</p></div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- RETAIL & E-COMMERCE -->
-    <div class="industry-option">
-        <a href="#industries">Retail & E-Commerce</a>
-        <div class="industry-details">
-            <h3>Retail & E-Commerce</h3>
-            <div class="industry-services">
-                <span>Digital Commerce</span>
-                <span>Data Analytics</span>
-                <span>ERP</span>
-                <span>Cloud</span>
-                <span>Application Development</span>
+        <section class="about-partner">
+            <div class="section-title">
+                <h2>One Partner. Multiple Technology Capabilities.</h2>
+                <p>Bringing people, expertise and technology together to support enterprise needs.</p>
             </div>
-        </div>
-    </div>
-
-    <!-- MANUFACTURING & LOGISTICS -->
-    <div class="industry-option">
-        <a href="#industries">Manufacturing & Logistics</a>
-        <div class="industry-details">
-            <h3>Manufacturing & Logistics</h3>
-            <div class="industry-services">
-                <span>IoT</span>
-                <span>Cloud</span>
-                <span>Data Engineering</span>
-                <span>Supply Chain Technology</span>
+            <div class="partner-content">
+                <p>
+                    Alignn Systems brings together specialized technology talent,
+                    consulting expertise and engineering capabilities to support
+                    initiatives across the enterprise technology landscape.
+                </p>
+                <p>
+                    From application development and cloud transformation to
+                    data engineering, artificial intelligence and enterprise
+                    platforms, we help businesses access the capabilities they
+                    need at every stage of their technology journey.
+                </p>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- ENERGY & UTILITIES -->
-    <div class="industry-option">
-        <a href="#industries">Energy & Utilities</a>
-        <div class="industry-details">
-            <h3>Energy & Utilities</h3>
-            <div class="industry-services">
-                <span>Cloud</span>
-                <span>Cybersecurity</span>
-                <span>GIS</span>
-                <span>Data</span>
-                <span>IoT</span>
-                <span>Enterprise Applications</span>
+        <!-- SERVICES -->
+        <section class="services" id="services">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Connecting business needs with the right solutions</p>
             </div>
+            <div class="grid grid-4">
+                <div class="card"><h3>Technology Services</h3><p>Delivering technology solutions that support business operations, innovation and growth.</p></div>
+                <div class="card"><h3>Digital Transformation</h3><p>Helping businesses modernize processes, adopt emerging technologies and evolve their digital capabilities.</p></div>
+                <div class="card"><h3>Software Development</h3><p>Developing software solutions aligned with business needs.</p></div>
+                <div class="card"><h3>Cloud &amp; AI Solutions</h3><p>Supporting cloud transformation and AI-driven innovation.</p></div>
+            </div>
+        </section>
+
+        <!-- INDUSTRIES -->
+        <section class="industries" id="industries">
+            <div class="section-title">
+                <h2>Industries</h2>
+                <p>Technology Where It Matters.</p>
+            </div>
+
+            <div class="industry-layout">
+                <div class="industry-menu" role="tablist" aria-label="Industries we serve">
+                    <button class="industry-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Financial Services</button>
+                    <button class="industry-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Healthcare</button>
+                    <button class="industry-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Technology &amp; SaaS</button>
+                    <button class="industry-tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">Telecom</button>
+                    <button class="industry-tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1">Retail &amp; E-Commerce</button>
+                    <button class="industry-tab" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1">Manufacturing &amp; Logistics</button>
+                    <button class="industry-tab" role="tab" id="tab-7" aria-controls="panel-7" aria-selected="false" tabindex="-1">Energy &amp; Utilities</button>
+                </div>
+
+                <div class="industry-panels">
+                    <div class="industry-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+                        <h3>Financial Services</h3>
+                        <div class="industry-services">
+                            <span>Cloud Modernization</span><span>Data Engineering</span><span>Cybersecurity</span>
+                            <span>Risk Technology</span><span>Enterprise Applications</span>
+                        </div>
+                    </div>
+                    <div class="industry-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+                        <h3>Healthcare</h3>
+                        <div class="industry-services">
+                            <span>Epic</span><span>Data &amp; Analytics</span><span>Cloud</span>
+                            <span>Cybersecurity</span><span>Interoperability</span><span>Oracle Health / Cerner</span>
+                        </div>
+                    </div>
+                    <div class="industry-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+                        <h3>Technology &amp; SaaS</h3>
+                        <div class="industry-services">
+                            <span>Software Engineering</span><span>Cloud</span><span>Data &amp; AI</span>
+                            <span>DevOps</span><span>Product Development</span>
+                        </div>
+                    </div>
+                    <div class="industry-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+                        <h3>Telecom</h3>
+                        <div class="industry-services">
+                            <span>Cloud Infrastructure</span><span>Software Development</span>
+                            <span>Network Engineering</span><span>Data Platforms</span>
+                        </div>
+                    </div>
+                    <div class="industry-panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+                        <h3>Retail &amp; E-Commerce</h3>
+                        <div class="industry-services">
+                            <span>Digital Commerce</span><span>Data Analytics</span><span>ERP</span>
+                            <span>Cloud</span><span>Application Development</span>
+                        </div>
+                    </div>
+                    <div class="industry-panel" role="tabpanel" id="panel-6" aria-labelledby="tab-6" hidden>
+                        <h3>Manufacturing &amp; Logistics</h3>
+                        <div class="industry-services">
+                            <span>IoT</span><span>Cloud</span><span>Data Engineering</span><span>Supply Chain Technology</span>
+                        </div>
+                    </div>
+                    <div class="industry-panel" role="tabpanel" id="panel-7" aria-labelledby="tab-7" hidden>
+                        <h3>Energy &amp; Utilities</h3>
+                        <div class="industry-services">
+                            <span>Cloud</span><span>Cybersecurity</span><span>GIS</span>
+                            <span>Data</span><span>IoT</span><span>Enterprise Applications</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section class="why-us" id="why-us">
+            <h2>Why Choose ALIGNN SYSTEMS?</h2>
+            <p>
+                We believe in building strong partnerships through
+                collaboration, quality, innovation and reliable delivery.
+                Our goal is to bring the right people and technology
+                together to support long-term business success.
+            </p>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Location:</strong> Florida, USA</p>
+            </div>
+
+            <button class="btn" id="form-toggle" type="button" aria-expanded="false" aria-controls="contact-panel">
+                <span class="label">Get in Touch</span>
+            </button>
+
+            <div class="form-collapse" id="contact-panel">
+                <div class="form-inner">
+                    <form id="contact-form" action="https://formsubmit.co/bhemineniprasanth@gmail.com" method="POST"
+                          data-ajax="https://formsubmit.co/ajax/bhemineniprasanth@gmail.com" novalidate>
+
+                        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+
+                        <input type="hidden" name="_subject" value="New Contact Enquiry - Alignn Systems">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <div class="hp" aria-hidden="true">
+                            <label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+                        </div>
+
+                        <div class="field">
+                            <label for="cf-name">Name</label>
+                            <input id="cf-name" type="text" name="Name" placeholder="Your name" autocomplete="name" required minlength="2">
+                            <span class="field-error" id="cf-name-err"></span>
+                        </div>
+                        <div class="field">
+                            <label for="cf-email">Email</label>
+                            <input id="cf-email" type="email" name="Email" placeholder="you@company.com" autocomplete="email" required>
+                            <span class="field-error" id="cf-email-err"></span>
+                        </div>
+                        <div class="field">
+                            <label for="cf-subject">Subject</label>
+                            <input id="cf-subject" type="text" name="Subject" placeholder="How can we help?" required minlength="3">
+                            <span class="field-error" id="cf-subject-err"></span>
+                        </div>
+                        <div class="field">
+                            <label for="cf-message">Message</label>
+                            <textarea id="cf-message" name="Message" placeholder="Tell us a little about your needs" rows="5" required minlength="10" maxlength="1000"></textarea>
+                            <span class="field-hint" id="cf-count" aria-hidden="true">0 / 1000</span>
+                            <span class="field-error" id="cf-message-err"></span>
+                        </div>
+
+                        <button type="submit" class="btn" id="form-submit">
+                            <span class="spinner" aria-hidden="true"></span>
+                            <span class="label">Send Message</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="logo.jpeg" alt="Alignn Systems Logo" width="220" height="130" loading="lazy">
+                <p>Connecting Talent. Delivering Technology.</p>
+            </div>
+            <a class="footer-social" href="https://www.linkedin.com/company/alignnsystems/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-    </div>
 
-</div>
+        <div class="footer-bottom">
+            © <span id="year">2026</span> Alignn Systems. All Rights Reserved.
+        </div>
+    </footer>
 
-</div>
-
-</section>
-
-
-</section>
-
-<!-- WHY CHOOSE US -->
-
-<section class="why-us">
-    <h2>Why Choose ALIGNN SYSTEMS?</h2>
-
-    <p>
-        We believe in building strong partnerships through
-        collaboration, quality, innovation and reliable delivery.
-        Our goal is to bring the right people and technology
-        together to support long-term business success.
-    </p>
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-
-    <div class="section-title">
-        <h2>Contact Us</h2>
-    </div>
-    
-    <button class="btn" onclick="document.getElementById('contact-form').style.display='block'">
-        Get in Touch
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
     </button>
 
-    <div id="contact-form" style="display:none; max-width:600px; margin:30px auto;">
-        <div class="contact-info">
-    <p><strong>Email:</strong>
-        <a href="mailto:bhemineniprasanth@gmail.com">bhemineniprasanth@gmail.com</a>
-    </p>
-    <p><strong>Location:</strong> Florida, USA</p>
-</div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        <form action="https://formsubmit.co/bhemineniprasanth@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="New Contact Enquiry - Alignn Systems">
+    <script>
+        (function () {
+            'use strict';
 
-            <input type="text" name="Name" placeholder="Your Name" required>
+            /* ---------- helpers ---------- */
+            var $ = function (s, r) { return (r || document).querySelector(s); };
+            var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var desktopMQ = window.matchMedia('(min-width: 901px)');
+            var hoverMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
+            var root = document.documentElement;
 
-            <input type="email" name="Email" placeholder="Your Email" required>
+            var header = $('#site-header');
+            var nav = $('#primary-nav');
+            var toggle = $('#nav-toggle');
+            var backdrop = $('#nav-backdrop');
 
-            <input type="text" name="Contact" placeholder="Your Contact" required>
+            /* ---------- toast ---------- */
+            var toastEl = $('#toast'), toastTimer;
+            function toast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 4500);
+            }
 
-            <input type="text" name="Subject" placeholder="Your Subject" required>
+            /* ---------- keep CSS in sync with the real header height ---------- */
+            function syncHeaderHeight() { root.style.setProperty('--header-h', header.offsetHeight + 'px'); }
+            syncHeaderHeight();
+            if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(header);
+            else window.addEventListener('resize', syncHeaderHeight);
 
-            <textarea name="Message" placeholder="Your Message" rows="5" required></textarea>
+            /* ==========================================================
+               MOBILE NAVIGATION (hamburger)
+               ========================================================== */
+            $$('#primary-nav > *').forEach(function (el, i) { el.style.setProperty('--i', i); });
 
-            <button type="submit" class="btn">Send Message</button>
+            function setMenu(open) {
+                nav.classList.toggle('open', open);
+                backdrop.classList.toggle('show', open);
+                root.classList.toggle('nav-open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                if (!open) closeAbout();
+            }
+            toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+            backdrop.addEventListener('click', function () { setMenu(false); });
+            desktopMQ.addEventListener
+                ? desktopMQ.addEventListener('change', function (e) { if (e.matches) setMenu(false); })
+                : desktopMQ.addListener(function (e) { if (e.matches) setMenu(false); });
 
-        </form>
+            /* ==========================================================
+               ABOUT DROPDOWN
+               ========================================================== */
+            var aboutDD = $('.about-dropdown'), aboutBtn = $('.about-trigger'), aboutTimer;
+            function openAbout() { clearTimeout(aboutTimer); aboutDD.classList.add('open'); aboutBtn.setAttribute('aria-expanded', 'true'); }
+            function closeAbout() { clearTimeout(aboutTimer); aboutDD.classList.remove('open'); aboutBtn.setAttribute('aria-expanded', 'false'); }
 
-    </div>
+            aboutDD.addEventListener('mouseenter', function () { if (desktopMQ.matches && hoverMQ.matches) openAbout(); });
+            aboutDD.addEventListener('mouseleave', function () {
+                if (desktopMQ.matches) aboutTimer = setTimeout(closeAbout, 160);
+            });
+            aboutDD.addEventListener('focusin', function () { if (desktopMQ.matches) openAbout(); });
+            aboutDD.addEventListener('focusout', function (e) {
+                if (desktopMQ.matches && !aboutDD.contains(e.relatedTarget)) closeAbout();
+            });
+            aboutBtn.addEventListener('click', function () {
+                if (desktopMQ.matches) { closeAbout(); goTo('#about'); }          // desktop: jump to the section
+                else aboutDD.classList.contains('open') ? closeAbout() : openAbout(); // mobile: accordion
+            });
+            document.addEventListener('click', function (e) {
+                if (desktopMQ.matches && !aboutDD.contains(e.target)) closeAbout();
+            });
 
-</section>
+            document.addEventListener('keydown', function (e) {
+                if (e.key !== 'Escape') return;
+                if (nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
+                else if (aboutDD.classList.contains('open')) { closeAbout(); aboutBtn.focus(); }
+            });
 
-<!-- FOOTER -->
+            /* ==========================================================
+               SMOOTH ANCHORS
+               ========================================================== */
+            function goTo(hash) {
+                var target = $(hash);
+                if (!target) return;
+                setMenu(false);
+                requestAnimationFrame(function () {
+                    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+                });
+                if (history.replaceState) history.replaceState(null, '', hash);
+                if (hash === '#contact') openForm(true);
+            }
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest('a[href^="#"]');
+                if (!a) return;
+                var hash = a.getAttribute('href');
+                if (hash.length < 2) return;
+                e.preventDefault();
+                goTo(hash);
+            });
 
+            /* ==========================================================
+               SCROLL EFFECTS (single rAF-throttled handler)
+               ========================================================== */
+            var progressBar = $('#scroll-progress');
+            var toTop = $('#back-to-top');
+            var whyUs = $('#why-us');
+            var ticking = false;
 
-<footer class="main-footer">
+            function update() {
+                ticking = false;
+                var y = window.pageYOffset || root.scrollTop;
+                var max = root.scrollHeight - window.innerHeight;
 
-    <div class="footer-container">
+                progressBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+                header.classList.toggle('scrolled', y > 20);
+                toTop.classList.toggle('show', y > 650);
 
-        <div class="footer-brand">
-    <img src="logo.jpeg" alt="Alignn Systems Logo">
-</div>
+                if (!reduceMotion && whyUs) {                                   // gentle parallax
+                    var r = whyUs.getBoundingClientRect();
+                    if (r.bottom > -100 && r.top < window.innerHeight + 100) {
+                        var offset = (r.top + r.height / 2 - window.innerHeight / 2) * -0.12;
+                        whyUs.style.setProperty('--py', Math.max(-60, Math.min(60, offset)).toFixed(1) + 'px');
+                    }
+                }
+            }
+            function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            update();
 
-        <div class="footer-column">
-            <h3>Important Links</h3>
-            <a href="#home">Home</a>
-            <a href="#about">Who We Are</a>
-            <a href="#industries">Industries</a>
-            <a href="#services">Services</a>
-            <a href="#contact">Contact Us</a>
-        </div>
+            toTop.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+            });
 
-        <div class="footer-column">
-            <h3>Services</h3>
-            <a href="#services">Technology Services</a>
-            <a href="#services">Cloud Services</a>
-            <a href="#services">Technology Consulting</a>
-            <a href="#services">AI & Data Solutions</a>
-        </div>
+            /* ==========================================================
+               SCROLL-SPY (highlights the current section in the nav)
+               ========================================================== */
+            var spyLinks = $$('[data-spy]');
+            function setActive(id) {
+                spyLinks.forEach(function (l) {
+                    var on = l.getAttribute('data-spy') === id;
+                    l.classList.toggle('active', on);
+                    if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+                });
+            }
+            if ('IntersectionObserver' in window) {
+                var spy = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+                }, { rootMargin: '-40% 0px -55% 0px' });
+                ['home', 'about', 'services', 'industries', 'contact'].forEach(function (id) {
+                    var el = document.getElementById(id); if (el) spy.observe(el);
+                });
+            }
 
-        <div class="footer-column">
-            <h3>Social</h3>
-            <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
-        </div>
+            /* ==========================================================
+               REVEAL ON SCROLL
+               ========================================================== */
+            if (!reduceMotion && 'IntersectionObserver' in window) {
+                var groups = ['.about-highlights', '.grid', '.partner-content', '.why-us', '.contact'];
+                var singles = ['.section-title', '.about-left', '.about-right', '.industry-layout', '.footer-container'];
+                var targets = [];
 
-    </div>
+                groups.forEach(function (g) {
+                    $$(g).forEach(function (grp) {
+                        Array.prototype.forEach.call(grp.children, function (child, i) {
+                            child.style.setProperty('--i', i);
+                            targets.push(child);
+                        });
+                    });
+                });
+                singles.forEach(function (s) { $$(s).forEach(function (el) { if (targets.indexOf(el) < 0) targets.push(el); }); });
 
-    <div class="footer-bottom">
-        © 2026 Alignn Systems. All Rights Reserved.
-    </div>
+                var revealer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (!en.isIntersecting) return;
+                        var el = en.target;
+                        revealer.unobserve(el);
+                        el.classList.add('in');
+                        // hand control back to the element's own hover transitions once the entrance is done
+                        var done = function (ev) {
+                            if (ev.target !== el || ev.propertyName !== 'opacity') return;
+                            el.classList.remove('reveal', 'in');
+                            el.style.removeProperty('--i');
+                            el.removeEventListener('transitionend', done);
+                        };
+                        el.addEventListener('transitionend', done);
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
-</footer>
+                targets.forEach(function (el) { el.classList.add('reveal'); revealer.observe(el); });
+            }
 
-<script>
-const logoSlider = document.querySelector('.logo-slider');
-const logoItems = document.querySelectorAll('.logo-item');
+            /* ==========================================================
+               CARD SPOTLIGHT (follows the pointer)
+               ========================================================== */
+            if (hoverMQ.matches) {
+                document.addEventListener('pointermove', function (e) {
+                    var card = e.target.closest && e.target.closest('.card, .about-highlight');
+                    if (!card) return;
+                    var r = card.getBoundingClientRect();
+                    card.style.setProperty('--x', (e.clientX - r.left) + 'px');
+                    card.style.setProperty('--y', (e.clientY - r.top) + 'px');
+                }, { passive: true });
+            }
 
-function enlargeCenterLogo() {
-    const sliderCenter = logoSlider.getBoundingClientRect().left +
-                         logoSlider.getBoundingClientRect().width / 2;
+            /* ==========================================================
+               HERO PARALLAX
+               ========================================================== */
+            var heroVisual = $('#hero-visual');
+            if (heroVisual && hoverMQ.matches && !reduceMotion) {
+                var hero = $('#home');
+                hero.addEventListener('pointermove', function (e) {
+                    var r = hero.getBoundingClientRect();
+                    heroVisual.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+                    heroVisual.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+                });
+                hero.addEventListener('pointerleave', function () {
+                    heroVisual.style.setProperty('--mx', 0);
+                    heroVisual.style.setProperty('--my', 0);
+                });
+            }
 
-    logoItems.forEach(item => {
-        const itemCenter = item.getBoundingClientRect().left +
-                           item.getBoundingClientRect().width / 2;
+            /* ==========================================================
+               INDUSTRY TABS (click, hover, keyboard, touch friendly)
+               ========================================================== */
+            var tabs = $$('.industry-tab');
+            var panels = $$('.industry-panel');
 
-        const distance = Math.abs(sliderCenter - itemCenter);
-        const scale = Math.max(1, 1.5 - (distance / 130));
+            panels.forEach(function (p) {
+                $$('.industry-services span', p).forEach(function (s, i) { s.style.setProperty('--n', i); });
+            });
 
-      item.querySelector('img').style.transition = 'transform 0.3s ease-out';
-item.querySelector('img').style.transform = `scale(${scale})`;
-    });
+            function selectTab(i, opts) {
+                opts = opts || {};
+                tabs.forEach(function (t, idx) {
+                    var on = idx === i;
+                    t.setAttribute('aria-selected', String(on));
+                    t.tabIndex = on ? 0 : -1;
+                    panels[idx].hidden = !on;
+                });
+                if (opts.focus) tabs[i].focus();
+                if (opts.scroll && !desktopMQ.matches && tabs[i].scrollIntoView) {
+                    tabs[i].scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+                }
+            }
+            tabs.forEach(function (tab, i) {
+                tab.addEventListener('click', function () { selectTab(i, { scroll: true }); });
+                tab.addEventListener('mouseenter', function () { if (hoverMQ.matches && window.innerWidth > 700) selectTab(i); });
+                tab.addEventListener('keydown', function (e) {
+                    var n = tabs.length, next = null;
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % n;
+                    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + n) % n;
+                    else if (e.key === 'Home') next = 0;
+                    else if (e.key === 'End') next = n - 1;
+                    if (next !== null) { e.preventDefault(); selectTab(next, { focus: true, scroll: true }); }
+                });
+            });
 
-    requestAnimationFrame(enlargeCenterLogo);
-}
+            /* ==========================================================
+               IMAGE FALLBACKS (logo / photo not found or blocked)
+               ========================================================== */
+            function textLogo(img) {
+                var span = document.createElement('span');
+                span.className = 'logo-text';
+                span.textContent = 'Alignn Systems';
+                if (img.parentNode) img.parentNode.replaceChild(span, img);
+                syncHeaderHeight();
+            }
+            function photoMissing(img) { img.parentNode.classList.add('img-missing'); }
+            function guard(img, onFail) {
+                var failed = img.complete && img.naturalWidth === 0 && img.getAttribute('src');
+                if (failed) onFail(img);
+                else img.addEventListener('error', function () { onFail(img); }, { once: true });
+            }
+            $$('.logo img, .footer-brand img').forEach(function (img) { guard(img, textLogo); });
+            $$('.about-right img').forEach(function (img) { guard(img, photoMissing); });
 
-enlargeCenterLogo();
-</script>
+            /* ==========================================================
+               CONTACT FORM: toggle, validation, AJAX submit
+               ========================================================== */
+            var panel = $('#contact-panel');
+            var formToggle = $('#form-toggle');
+            var form = $('#contact-form');
+            var statusEl = $('#form-status');
+            var submitBtn = $('#form-submit');
+
+            function openForm(focusFirst) {
+                if (!panel.classList.contains('open')) {
+                    panel.classList.add('open');
+                    formToggle.setAttribute('aria-expanded', 'true');
+                    $('.label', formToggle).textContent = 'Hide Form';
+                }
+                if (focusFirst) setTimeout(function () { var f = $('#cf-name'); if (f) f.focus({ preventScroll: true }); }, 650);
+            }
+            function closeForm() {
+                panel.classList.remove('open');
+                formToggle.setAttribute('aria-expanded', 'false');
+                $('.label', formToggle).textContent = 'Get in Touch';
+            }
+            formToggle.addEventListener('click', function () {
+                if (panel.classList.contains('open')) closeForm();
+                else {
+                    openForm(true);
+                    setTimeout(function () { panel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); }, 250);
+                }
+            });
+            if (location.hash === '#contact') openForm(false);
+
+            var messages = {
+                valueMissing: { 'cf-name': 'Please enter your name.', 'cf-email': 'Please enter your email address.', 'cf-subject': 'Please add a subject.', 'cf-message': 'Please write a message.' },
+                typeMismatch: 'That email address doesn\u2019t look right.',
+                tooShort: function (el) { return 'Please enter at least ' + el.minLength + ' characters.'; }
+            };
+            function validateField(el) {
+                var wrap = el.closest('.field'), err = $('.field-error', wrap), msg = '';
+                var v = el.validity;
+                if (!v.valid) {
+                    if (v.valueMissing) msg = messages.valueMissing[el.id];
+                    else if (v.typeMismatch) msg = messages.typeMismatch;
+                    else if (v.tooShort) msg = messages.tooShort(el);
+                    else msg = el.validationMessage;
+                } else if (el.value.trim() === '') { msg = messages.valueMissing[el.id]; }
+                wrap.classList.toggle('invalid', !!msg);
+                el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+                if (msg) el.setAttribute('aria-describedby', err.id); else el.removeAttribute('aria-describedby');
+                err.textContent = msg;
+                return !msg;
+            }
+            var fields = $$('#contact-form input[required], #contact-form textarea[required]');
+            fields.forEach(function (el) {
+                el.addEventListener('blur', function () { if (el.value !== '') validateField(el); });
+                el.addEventListener('input', function () { if (el.closest('.field').classList.contains('invalid')) validateField(el); });
+            });
+
+            var msgBox = $('#cf-message'), counter = $('#cf-count');
+            msgBox.addEventListener('input', function () { counter.textContent = msgBox.value.length + ' / ' + msgBox.maxLength; });
+
+            function showStatus(type, html) {
+                statusEl.className = 'form-status show ' + type;
+                statusEl.innerHTML = html;
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                statusEl.className = 'form-status';
+
+                var firstBad = null;
+                fields.forEach(function (el) { if (!validateField(el) && !firstBad) firstBad = el; });
+                if (firstBad) { firstBad.focus(); return; }
+                if ($('[name="_honey"]', form).value) return;            // bot trap
+
+                submitBtn.disabled = true;
+                submitBtn.classList.add('loading');
+                $('.label', submitBtn).textContent = 'Sending…';
+
+                fetch(form.dataset.ajax, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: new FormData(form)
+                })
+                    .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, data: d }; }); })
+                    .then(function (r) {
+                        if (r.ok && (r.data.success === true || r.data.success === 'true')) {
+                            form.reset();
+                            counter.textContent = '0 / ' + msgBox.maxLength;
+                            showStatus('ok', '<strong>Thank you!</strong> Your message has been sent. We’ll be in touch soon.');
+                            toast('Message sent ✓');
+                        } else {
+                            throw new Error(r.data && r.data.message || 'Request failed');
+                        }
+                    })
+                    .catch(function () {
+                        showStatus('err', 'Sorry, something went wrong. Please try again in a moment.');
+                    })
+                    .then(function () {
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('loading');
+                        $('.label', submitBtn).textContent = 'Send Message';
+                    });
+            });
+
+            /* ---------- footer year ---------- */
+            var yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
+        })();
+    </script>
 </body>
 </html>
